@@ -1,0 +1,1104 @@
+<title>Sales Pulse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: light;
+    --surface-page:   #f9f9f7;
+    --surface-card:   #fcfcfb;
+    --surface-alt:    #f2f1ec;
+    --surface-hover:  #eeede7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --border:         rgba(11,11,11,0.10);
+    --border-strong:  rgba(11,11,11,0.18);
+    --gridline:       #e1e0d9;
+    --baseline:       #c3c2b7;
+    --accent:         #2a78d6;
+    --accent-ink:     #ffffff;
+    --accent-wash:    rgba(42,120,214,0.10);
+    --accent-wash-2:  rgba(42,120,214,0.20);
+    --good:           #0ca30c;
+    --good-wash:      rgba(12,163,12,0.12);
+    --warning:        #fab219;
+    --warning-wash:   rgba(250,178,25,0.16);
+    --critical:       #d03b3b;
+    --critical-wash:  rgba(208,59,59,0.12);
+    --shadow: 0 1px 2px rgba(11,11,11,0.04), 0 8px 24px -12px rgba(11,11,11,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-page:   #0d0d0d;
+      --surface-card:   #1a1a19;
+      --surface-alt:    #202020;
+      --surface-hover:  #262624;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #8f8d86;
+      --border:         rgba(255,255,255,0.10);
+      --border-strong:  rgba(255,255,255,0.18);
+      --gridline:       #2c2c2a;
+      --baseline:       #383835;
+      --accent:         #3987e5;
+      --accent-ink:     #ffffff;
+      --accent-wash:    rgba(57,135,229,0.14);
+      --accent-wash-2:  rgba(57,135,229,0.26);
+      --good:           #0ca30c;
+      --good-wash:      rgba(12,163,12,0.16);
+      --warning:        #fab219;
+      --warning-wash:   rgba(250,178,25,0.14);
+      --critical:       #e66767;
+      --critical-wash:  rgba(230,103,103,0.16);
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-page:   #0d0d0d;
+    --surface-card:   #1a1a19;
+    --surface-alt:    #202020;
+    --surface-hover:  #262624;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #8f8d86;
+    --border:         rgba(255,255,255,0.10);
+    --border-strong:  rgba(255,255,255,0.18);
+    --gridline:       #2c2c2a;
+    --baseline:       #383835;
+    --accent:         #3987e5;
+    --accent-ink:     #ffffff;
+    --accent-wash:    rgba(57,135,229,0.14);
+    --accent-wash-2:  rgba(57,135,229,0.26);
+    --good:           #0ca30c;
+    --good-wash:      rgba(12,163,12,0.16);
+    --warning:        #fab219;
+    --warning-wash:   rgba(250,178,25,0.14);
+    --critical:       #e66767;
+    --critical-wash:  rgba(230,103,103,0.16);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--surface-page);
+    color: var(--text-primary);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .tnum  { font-variant-numeric: tabular-nums; }
+
+  a { color: var(--accent); }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 24px 64px;
+  }
+
+  /* ---------- Header ---------- */
+  header.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0 20px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(155deg, var(--accent), var(--accent-wash-2));
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+  }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand h1 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .brand p { margin: 2px 0 0; font-size: 13px; color: var(--text-secondary); }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: var(--text-secondary);
+    background: var(--surface-alt); border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); flex: none; }
+  button.icon-btn {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-card); color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  button.icon-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+  button.icon-btn svg { width: 16px; height: 16px; }
+
+  /* ---------- Toolbar ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--surface-page) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  }
+  .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .toolbar-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-muted); margin-right: 2px;
+  }
+  .segmented {
+    display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 9px; padding: 3px; gap: 2px;
+  }
+  .segmented button {
+    border: none; background: transparent; color: var(--text-secondary);
+    font: inherit; font-size: 12.5px; font-weight: 500; padding: 6px 12px;
+    border-radius: 6px; cursor: pointer; white-space: nowrap;
+  }
+  .segmented button:hover { color: var(--text-primary); }
+  .segmented button.active {
+    background: var(--surface-card); color: var(--text-primary); font-weight: 600;
+    box-shadow: 0 1px 3px rgba(11,11,11,0.12);
+  }
+  .chipset { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-card); color: var(--text-secondary);
+    font: inherit; font-size: 12.5px; font-weight: 500; padding: 6px 11px;
+    border-radius: 999px; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .chip.active {
+    background: var(--accent-wash); border-color: var(--accent); color: var(--accent);
+  }
+  .reset-link {
+    border: none; background: none; font: inherit; font-size: 12.5px; font-weight: 500;
+    color: var(--text-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+    margin-left: auto;
+  }
+  .reset-link:hover { color: var(--text-primary); }
+
+  /* ---------- KPI row ---------- */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-bottom: 10px;
+  }
+  .kpi-tile {
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; cursor: pointer; text-align: left; font: inherit; color: inherit;
+    display: flex; flex-direction: column; gap: 6px; transition: border-color .12s, box-shadow .12s;
+    position: relative;
+  }
+  .kpi-tile:hover { border-color: var(--border-strong); }
+  .kpi-tile.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .kpi-tile .kpi-label {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .kpi-tile .kpi-value {
+    font-size: 26px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .kpi-tile .kpi-sub { font-size: 12px; color: var(--text-secondary); }
+  .kpi-check {
+    width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+    display: none; align-items: center; justify-content: center; flex: none;
+  }
+  .kpi-tile.active .kpi-check { display: flex; }
+  .kpi-check svg { width: 10px; height: 10px; stroke: var(--accent-ink); }
+
+  .pipeline-note {
+    font-size: 12.5px; color: var(--text-secondary); margin: 4px 2px 26px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pipeline-note b { color: var(--text-primary); font-weight: 600; }
+
+  /* ---------- Cards / sections ---------- */
+  .card {
+    background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .section-title {
+    font-size: 15px; font-weight: 600; margin: 0 0 2px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 16px; }
+
+  /* ---------- Exec summary ---------- */
+  .summary-card {
+    margin-bottom: 22px;
+    background: linear-gradient(175deg, var(--accent-wash), var(--surface-card) 55%);
+    border: 1px solid var(--border);
+  }
+  .summary-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .summary-badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600;
+    color: var(--accent); background: var(--accent-wash-2); border-radius: 999px; padding: 4px 10px 4px 8px;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .summary-badge svg { width: 12px; height: 12px; }
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12.5px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface-card); color: var(--text-secondary);
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; flex: none;
+  }
+  .copy-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .copy-btn svg { width: 14px; height: 14px; }
+  .copy-btn.copied { color: var(--good); border-color: var(--good); }
+  #summaryText { font-size: 14.5px; color: var(--text-primary); margin: 4px 0 0; max-width: 74ch; }
+  #summaryText p { margin: 0 0 10px; }
+  #summaryText p:last-child { margin-bottom: 0; }
+  #summaryText b { font-weight: 600; }
+  #summaryText .flag-good { color: var(--good); font-weight: 600; }
+  #summaryText .flag-bad { color: var(--critical); font-weight: 600; }
+
+  /* ---------- Spotlight ---------- */
+  .spotlight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .spotlight {
+    border-radius: 14px; padding: 16px 18px; border: 1px solid var(--border);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .spotlight.good { background: var(--good-wash); border-color: color-mix(in srgb, var(--good) 35%, var(--border)); }
+  .spotlight.bad  { background: var(--critical-wash); border-color: color-mix(in srgb, var(--critical) 35%, var(--border)); }
+  .spotlight .icon {
+    width: 32px; height: 32px; border-radius: 9px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .spotlight.good .icon { background: var(--good); }
+  .spotlight.bad .icon { background: var(--critical); }
+  .spotlight .icon svg { width: 17px; height: 17px; stroke: #fff; }
+  .spotlight .label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .spotlight.good .label { color: var(--good); }
+  .spotlight.bad .label { color: var(--critical); }
+  .spotlight .name { font-size: 15px; font-weight: 600; margin: 2px 0 1px; }
+  .spotlight .detail { font-size: 12.5px; color: var(--text-secondary); }
+
+  /* ---------- Two column layout ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; margin-bottom: 12px; align-items: start; }
+
+  /* ---------- Bar list ---------- */
+  .barlist { display: flex; flex-direction: column; gap: 3px; }
+  .barrow {
+    display: grid; grid-template-columns: 152px 1fr auto; align-items: center; gap: 10px;
+    padding: 6px 4px; border-radius: 8px; cursor: default;
+  }
+  .barrow:hover { background: var(--surface-hover); }
+  .barrow .rlabel {
+    font-size: 12.5px; font-weight: 500; color: var(--text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .barrow .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .barrow .badge-dot.good { background: var(--good); }
+  .barrow .badge-dot.bad { background: var(--critical); }
+  .track {
+    position: relative; height: 20px; background: var(--surface-alt); border-radius: 5px; overflow: hidden;
+  }
+  .fill {
+    position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px 4px 4px 5px;
+    background: var(--accent);
+  }
+  .barrow .rvalue {
+    font-size: 12.5px; font-weight: 600; min-width: 66px; text-align: right;
+  }
+
+  /* ---------- Trend chart ---------- */
+  .trend-wrap { position: relative; }
+  .trend-delta {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; margin-left: 8px;
+  }
+  .trend-delta.up { color: var(--good); background: var(--good-wash); }
+  .trend-delta.down { color: var(--critical); background: var(--critical-wash); }
+  .trend-delta.flat { color: var(--text-muted); background: var(--surface-alt); }
+  svg.chart { width: 100%; height: auto; overflow: visible; }
+  .chart .gridline { stroke: var(--gridline); stroke-width: 1; }
+  .chart .baseline { stroke: var(--baseline); stroke-width: 1; }
+  .chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .area { fill: url(#areaGrad); }
+  .chart .pt { fill: var(--surface-card); stroke: var(--accent); stroke-width: 2; }
+  .chart .pt-end { fill: var(--accent); }
+  .chart .axislabel { fill: var(--text-muted); font-size: 10.5px; font-family: "IBM Plex Mono", monospace; }
+  .chart .crosshair { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+  .chart .hoverdot { fill: var(--accent); opacity: 0; pointer-events: none; }
+  .chart .hit { fill: transparent; }
+
+  .tooltip {
+    position: fixed; z-index: 100; pointer-events: none;
+    background: var(--text-primary); color: var(--surface-page);
+    font-size: 12px; padding: 7px 10px; border-radius: 7px; box-shadow: var(--shadow);
+    opacity: 0; transform: translate(-50%, -100%); transition: opacity .08s;
+    white-space: nowrap;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .t-title { font-weight: 600; margin-bottom: 2px; }
+  .tooltip .t-row { display: flex; justify-content: space-between; gap: 12px; color: color-mix(in srgb, var(--surface-page) 70%, var(--text-primary)); }
+
+  /* ---------- Leaderboard ---------- */
+  .leaderboard { margin-top: 12px; }
+  .lb-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
+  }
+  .legend-row { display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); }
+  .legend-row span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-row .sw { width: 7px; height: 7px; border-radius: 50%; }
+  .legend-row .sw.good { background: var(--good); }
+  .legend-row .sw.bad { background: var(--critical); }
+
+  /* ---------- Table ---------- */
+  .table-card { margin-top: 12px; }
+  .table-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1; min-width: 200px; font: inherit; font-size: 13px; padding: 8px 12px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-primary);
+  }
+  .search-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row-count { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table.deals { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 820px; }
+  table.deals th {
+    text-align: left; font-weight: 600; color: var(--text-muted); text-transform: uppercase;
+    font-size: 10.5px; letter-spacing: 0.04em; padding: 10px 12px; background: var(--surface-alt);
+    position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  table.deals th:hover { color: var(--text-primary); }
+  table.deals th .arrow { opacity: 0.4; margin-left: 3px; }
+  table.deals th.sorted .arrow { opacity: 1; color: var(--accent); }
+  table.deals td { padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; color: var(--text-secondary); }
+  table.deals td.strong { color: var(--text-primary); font-weight: 500; }
+  table.deals tr:last-child td { border-bottom: none; }
+  table.deals tr:hover td { background: var(--surface-hover); }
+  .stage-pill {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .stage-pill.won { background: var(--good-wash); color: var(--good); }
+  .stage-pill.lost { background: var(--critical-wash); color: var(--critical); }
+  .stage-pill.open { background: var(--accent-wash); color: var(--accent); }
+  details.table-toggle > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; padding: 4px 0;
+  }
+  details.table-toggle > summary::-webkit-details-marker { display: none; }
+  details.table-toggle > summary .chev { transition: transform .15s; width: 14px; height: 14px; }
+  details.table-toggle[open] > summary .chev { transform: rotate(90deg); }
+
+  footer {
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-muted);
+  }
+  footer .priv { display: flex; align-items: center; gap: 6px; }
+  footer svg { width: 13px; height: 13px; }
+
+  .empty-state { padding: 28px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+  @media (max-width: 880px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .spotlight-row { grid-template-columns: 1fr; }
+    .barrow { grid-template-columns: 108px 1fr auto; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+      </div>
+      <div>
+        <h1>Sales Pulse</h1>
+        <p id="dateRangeLabel">Closed-won deals · loading…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill"><span class="dot"></span>Private · this spreadsheet only</span>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <span class="toolbar-label">Metric</span>
+      <div class="segmented" id="metricSwitch" role="tablist"></div>
+    </div>
+    <div class="toolbar-group">
+      <span class="toolbar-label">Region</span>
+      <div class="chipset" id="regionChips"></div>
+    </div>
+    <div class="toolbar-group">
+      <span class="toolbar-label">Product</span>
+      <div class="chipset" id="productChips"></div>
+    </div>
+    <button class="reset-link" id="resetFilters">Reset filters</button>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+  <div class="pipeline-note" id="pipelineNote"></div>
+
+  <div class="card summary-card">
+    <div class="summary-head">
+      <div>
+        <span class="summary-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          Auto-generated summary
+        </span>
+        <div class="section-title">Executive summary</div>
+        <div class="section-sub">Plain-language readout of the filters and metric selected above — ready to paste into the monthly report.</div>
+      </div>
+      <button class="copy-btn" id="copySummary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <div id="summaryText"></div>
+  </div>
+
+  <div class="spotlight-row" id="spotlightRow"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="section-title" id="regionTitle">Performance by region</div>
+      <div class="section-sub">Sorted high to low · darker fill = higher value</div>
+      <div class="barlist" id="regionBars"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Monthly trend</div>
+      <div class="section-sub" id="trendSub">Closed-won revenue by month</div>
+      <div class="trend-wrap" id="trendChart"></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns: 1fr;">
+    <div class="card">
+      <div class="section-title" id="productTitle">Performance by product</div>
+      <div class="section-sub">Sorted high to low · darker fill = higher value</div>
+      <div class="barlist" id="productBars"></div>
+    </div>
+  </div>
+
+  <div class="card leaderboard">
+    <div class="lb-head">
+      <div>
+        <div class="section-title" id="repTitle">Sales rep leaderboard</div>
+        <div class="section-sub" style="margin-bottom:8px;">All reps in the current filter, ranked by the selected metric</div>
+      </div>
+      <div class="legend-row">
+        <span><i class="sw good"></i>Top performer</span>
+        <span><i class="sw bad"></i>Needs attention</span>
+      </div>
+    </div>
+    <div class="barlist" id="repBars"></div>
+  </div>
+
+  <div class="card table-card">
+    <details class="table-toggle" id="tableToggle">
+      <summary>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        Full deal list
+        <span class="section-sub" style="margin:0;font-weight:400;">— every deal behind the numbers above</span>
+      </summary>
+      <div style="margin-top:14px;">
+        <div class="table-controls">
+          <input class="search-input" id="tableSearch" type="text" placeholder="Search by rep, region, product, city, deal ID…" />
+          <span class="row-count" id="rowCount"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="deals" id="dealsTable">
+            <thead>
+              <tr>
+                <th data-key="id">Deal <span class="arrow">↕</span></th>
+                <th data-key="closed">Close date <span class="arrow">↕</span></th>
+                <th data-key="region">Region <span class="arrow">↕</span></th>
+                <th data-key="city">City <span class="arrow">↕</span></th>
+                <th data-key="rep">Rep <span class="arrow">↕</span></th>
+                <th data-key="product">Product <span class="arrow">↕</span></th>
+                <th data-key="stage">Stage <span class="arrow">↕</span></th>
+                <th data-key="netValue">Net value <span class="arrow">↕</span></th>
+                <th data-key="discount">Discount <span class="arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <span class="priv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Every number on this page is computed in your browser from the uploaded spreadsheet. Nothing is sent anywhere.
+    </span>
+    <span id="metaLabel"></span>
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script id="deals-data" type="application/json">[{"id":"DEAL-0001","created":"2026-03-24","closed":"2026-06-26","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"Enterprise Platform","stage":"Closed Won","listValue":50098.0,"discount":1.8,"netValue":49200.6,"probability":1.0,"weightedPipeline":49200.6},{"id":"DEAL-0002","created":"2025-12-27","closed":"2026-04-07","region":"Asia-Pacific","city":"Singapore","rep":"Mia Chen","product":"CRM Suite","stage":"Qualified","listValue":29276.0,"discount":7.3,"netValue":27149.36,"probability":0.25,"weightedPipeline":6787.34},{"id":"DEAL-0003","created":"2025-11-07","closed":"2026-02-09","region":"Europe","city":"London","rep":"Daniel Brown","product":"Automation Plus","stage":"Proposal","listValue":11619.0,"discount":6.8,"netValue":10828.87,"probability":0.45,"weightedPipeline":4872.99},{"id":"DEAL-0004","created":"2026-04-11","closed":"2026-04-30","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"Enterprise Platform","stage":"Closed Won","listValue":38312.0,"discount":9.1,"netValue":34814.41,"probability":1.0,"weightedPipeline":34814.41},{"id":"DEAL-0005","created":"2025-11-16","closed":"2026-01-19","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"Customer Success","stage":"Closed Won","listValue":10902.0,"discount":3.7,"netValue":10493.73,"probability":1.0,"weightedPipeline":10493.73},{"id":"DEAL-0006","created":"2025-10-29","closed":"2026-02-08","region":"North America","city":"New York","rep":"Liam Carter","product":"CRM Suite","stage":"Negotiation","listValue":19053.0,"discount":10.0,"netValue":17152.84,"probability":0.65,"weightedPipeline":11149.35},{"id":"DEAL-0007","created":"2025-12-03","closed":"2026-02-27","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Customer Success","stage":"Closed Won","listValue":12626.0,"discount":7.9,"netValue":11631.73,"probability":1.0,"weightedPipeline":11631.73},{"id":"DEAL-0008","created":"2025-12-02","closed":"2026-03-08","region":"North America","city":"New York","rep":"Noah Williams","product":"Analytics Pro","stage":"Negotiation","listValue":19353.0,"discount":1.2,"netValue":19126.3,"probability":0.65,"weightedPipeline":12432.09},{"id":"DEAL-0009","created":"2026-05-12","closed":"2026-07-25","region":"Europe","city":"Paris","rep":"Laura Wilson","product":"Analytics Pro","stage":"Negotiation","listValue":24996.0,"discount":10.9,"netValue":22278.16,"probability":0.65,"weightedPipeline":14480.8},{"id":"DEAL-0010","created":"2026-01-24","closed":"2026-03-25","region":"Asia-Pacific","city":"Tokyo","rep":"Mia Chen","product":"Automation Plus","stage":"Closed Won","listValue":17507.0,"discount":5.6,"netValue":16525.72,"probability":1.0,"weightedPipeline":16525.72},{"id":"DEAL-0011","created":"2026-06-25","closed":"2026-08-09","region":"North America","city":"Toronto","rep":"Liam Carter","product":"Enterprise Platform","stage":"Closed Won","listValue":32242.0,"discount":9.0,"netValue":29343.88,"probability":1.0,"weightedPipeline":29343.88},{"id":"DEAL-0012","created":"2026-02-15","closed":"2026-03-19","region":"Asia-Pacific","city":"Tokyo","rep":"Aiko Tanaka","product":"Customer Success","stage":"Closed Won","listValue":13689.0,"discount":8.8,"netValue":12480.66,"probability":1.0,"weightedPipeline":12480.66},{"id":"DEAL-0013","created":"2026-07-15","closed":"2026-08-14","region":"North America","city":"New York","rep":"Emma Johnson","product":"Automation Plus","stage":"Closed Won","listValue":16716.0,"discount":7.0,"netValue":15537.53,"probability":1.0,"weightedPipeline":15537.53},{"id":"DEAL-0014","created":"2026-07-26","closed":"2026-08-19","region":"Asia-Pacific","city":"Sydney","rep":"Ethan Lee","product":"CRM Suite","stage":"Closed Lost","listValue":21460.0,"discount":0.3,"netValue":21406.21,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0015","created":"2025-11-29","closed":"2026-03-05","region":"North America","city":"Austin","rep":"Liam Carter","product":"Enterprise Platform","stage":"Closed Won","listValue":34203.0,"discount":12.2,"netValue":30031.29,"probability":1.0,"weightedPipeline":30031.29},{"id":"DEAL-0016","created":"2026-05-13","closed":"2026-06-18","region":"Asia-Pacific","city":"Sydney","rep":"Lucas Wong","product":"Analytics Pro","stage":"Qualified","listValue":13553.0,"discount":10.4,"netValue":12148.74,"probability":0.25,"weightedPipeline":3037.18},{"id":"DEAL-0017","created":"2026-04-10","closed":"2026-06-09","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Analytics Pro","stage":"Negotiation","listValue":11232.0,"discount":4.9,"netValue":10683.65,"probability":0.65,"weightedPipeline":6944.37},{"id":"DEAL-0018","created":"2025-12-09","closed":"2026-02-13","region":"Asia-Pacific","city":"Tokyo","rep":"Aiko Tanaka","product":"Automation Plus","stage":"Closed Won","listValue":11392.0,"discount":7.9,"netValue":10494.31,"probability":1.0,"weightedPipeline":10494.31},{"id":"DEAL-0019","created":"2026-06-11","closed":"2026-08-26","region":"North America","city":"New York","rep":"Olivia Smith","product":"Analytics Pro","stage":"Closed Won","listValue":12436.0,"discount":3.3,"netValue":12026.4,"probability":1.0,"weightedPipeline":12026.4},{"id":"DEAL-0020","created":"2025-12-24","closed":"2026-01-16","region":"Europe","city":"Paris","rep":"Laura Wilson","product":"Analytics Pro","stage":"Closed Lost","listValue":11116.0,"discount":8.3,"netValue":10198.48,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0021","created":"2026-06-29","closed":"2026-08-17","region":"Europe","city":"Berlin","rep":"Laura Wilson","product":"Enterprise Platform","stage":"Closed Won","listValue":33480.0,"discount":8.1,"netValue":30777.88,"probability":1.0,"weightedPipeline":30777.88},{"id":"DEAL-0022","created":"2025-12-31","closed":"2026-03-14","region":"Europe","city":"Berlin","rep":"James Taylor","product":"Analytics Pro","stage":"Proposal","listValue":22988.0,"discount":6.4,"netValue":21524.71,"probability":0.45,"weightedPipeline":9686.12},{"id":"DEAL-0023","created":"2026-02-20","closed":"2026-03-18","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"CRM Suite","stage":"Negotiation","listValue":25684.0,"discount":7.5,"netValue":23752.28,"probability":0.65,"weightedPipeline":15438.98},{"id":"DEAL-0024","created":"2026-01-12","closed":"2026-04-21","region":"Latin America","city":"S\u00e3o Paulo","rep":"Diego Torres","product":"Analytics Pro","stage":"Closed Won","listValue":14605.0,"discount":3.7,"netValue":14062.5,"probability":1.0,"weightedPipeline":14062.5},{"id":"DEAL-0025","created":"2026-01-12","closed":"2026-02-13","region":"North America","city":"Austin","rep":"Emma Johnson","product":"CRM Suite","stage":"Closed Won","listValue":23060.0,"discount":4.4,"netValue":22049.78,"probability":1.0,"weightedPipeline":22049.78},{"id":"DEAL-0026","created":"2025-11-07","closed":"2026-02-23","region":"North America","city":"Toronto","rep":"Liam Carter","product":"Enterprise Platform","stage":"Negotiation","listValue":43485.0,"discount":7.6,"netValue":40162.76,"probability":0.65,"weightedPipeline":26105.79},{"id":"DEAL-0027","created":"2026-03-25","closed":"2026-06-26","region":"Europe","city":"Berlin","rep":"Daniel Brown","product":"Customer Success","stage":"Closed Won","listValue":10890.0,"discount":8.7,"netValue":9940.93,"probability":1.0,"weightedPipeline":9940.93},{"id":"DEAL-0028","created":"2026-05-27","closed":"2026-06-29","region":"North America","city":"Austin","rep":"Emma Johnson","product":"Analytics Pro","stage":"Proposal","listValue":25726.0,"discount":6.3,"netValue":24109.91,"probability":0.45,"weightedPipeline":10849.46},{"id":"DEAL-0029","created":"2026-02-22","closed":"2026-04-30","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"Analytics Pro","stage":"Negotiation","listValue":13812.0,"discount":5.4,"netValue":13063.17,"probability":0.65,"weightedPipeline":8491.06},{"id":"DEAL-0030","created":"2026-01-04","closed":"2026-03-13","region":"North America","city":"New York","rep":"Noah Williams","product":"Analytics Pro","stage":"Negotiation","listValue":18423.0,"discount":0.0,"netValue":18423.0,"probability":0.65,"weightedPipeline":11974.95},{"id":"DEAL-0031","created":"2026-06-20","closed":"2026-07-18","region":"Asia-Pacific","city":"Tokyo","rep":"Lucas Wong","product":"Analytics Pro","stage":"Negotiation","listValue":16436.0,"discount":1.7,"netValue":16157.5,"probability":0.65,"weightedPipeline":10502.38},{"id":"DEAL-0032","created":"2025-11-22","closed":"2026-03-17","region":"North America","city":"Austin","rep":"Olivia Smith","product":"CRM Suite","stage":"Closed Lost","listValue":22033.0,"discount":9.2,"netValue":20016.44,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0033","created":"2026-05-25","closed":"2026-06-23","region":"North America","city":"Austin","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Lost","listValue":19134.0,"discount":2.7,"netValue":18624.57,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0034","created":"2026-02-25","closed":"2026-06-02","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"Automation Plus","stage":"Proposal","listValue":11992.0,"discount":1.1,"netValue":11854.54,"probability":0.45,"weightedPipeline":5334.54},{"id":"DEAL-0035","created":"2026-04-16","closed":"2026-07-03","region":"North America","city":"New York","rep":"Olivia Smith","product":"Customer Success","stage":"Closed Won","listValue":10233.0,"discount":6.3,"netValue":9583.27,"probability":1.0,"weightedPipeline":9583.27},{"id":"DEAL-0036","created":"2026-01-04","closed":"2026-03-07","region":"Latin America","city":"Bogot\u00e1","rep":"Diego Torres","product":"CRM Suite","stage":"Closed Lost","listValue":18738.0,"discount":0.0,"netValue":18738.0,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0037","created":"2026-02-07","closed":"2026-04-25","region":"North America","city":"New York","rep":"Liam Carter","product":"Customer Success","stage":"Closed Won","listValue":16959.0,"discount":2.3,"netValue":16566.61,"probability":1.0,"weightedPipeline":16566.61},{"id":"DEAL-0038","created":"2025-12-25","closed":"2026-02-07","region":"North America","city":"Austin","rep":"Emma Johnson","product":"CRM Suite","stage":"Qualified","listValue":22528.0,"discount":8.7,"netValue":20559.26,"probability":0.25,"weightedPipeline":5139.81},{"id":"DEAL-0039","created":"2026-01-27","closed":"2026-04-14","region":"North America","city":"New York","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Won","listValue":16753.0,"discount":4.8,"netValue":15952.43,"probability":1.0,"weightedPipeline":15952.43},{"id":"DEAL-0040","created":"2026-04-20","closed":"2026-05-09","region":"Asia-Pacific","city":"Sydney","rep":"Lucas Wong","product":"CRM Suite","stage":"Proposal","listValue":24318.0,"discount":4.1,"netValue":23317.61,"probability":0.45,"weightedPipeline":10492.92},{"id":"DEAL-0041","created":"2025-11-09","closed":"2026-01-02","region":"North America","city":"New York","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Won","listValue":25363.0,"discount":3.9,"netValue":24361.73,"probability":1.0,"weightedPipeline":24361.73},{"id":"DEAL-0042","created":"2026-04-08","closed":"2026-07-20","region":"Europe","city":"London","rep":"James Taylor","product":"Customer Success","stage":"Qualified","listValue":12709.0,"discount":0.0,"netValue":12706.25,"probability":0.25,"weightedPipeline":3176.56},{"id":"DEAL-0043","created":"2026-05-29","closed":"2026-06-27","region":"Latin America","city":"Santiago","rep":"Camila Silva","product":"Customer Success","stage":"Closed Lost","listValue":12712.0,"discount":5.8,"netValue":11970.72,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0044","created":"2026-01-18","closed":"2026-03-01","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"Enterprise Platform","stage":"Closed Won","listValue":19901.0,"discount":7.7,"netValue":18367.42,"probability":1.0,"weightedPipeline":18367.42},{"id":"DEAL-0045","created":"2026-05-08","closed":"2026-06-26","region":"North America","city":"Toronto","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Won","listValue":34364.0,"discount":10.5,"netValue":30771.14,"probability":1.0,"weightedPipeline":30771.14},{"id":"DEAL-0046","created":"2026-05-16","closed":"2026-07-04","region":"Europe","city":"Paris","rep":"Sophie Martin","product":"CRM Suite","stage":"Qualified","listValue":31800.0,"discount":13.9,"netValue":27370.5,"probability":0.25,"weightedPipeline":6842.62},{"id":"DEAL-0047","created":"2025-12-04","closed":"2026-01-18","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"Automation Plus","stage":"Closed Lost","listValue":17918.0,"discount":7.3,"netValue":16616.05,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0048","created":"2026-02-28","closed":"2026-05-30","region":"Asia-Pacific","city":"Singapore","rep":"Aiko Tanaka","product":"Automation Plus","stage":"Closed Lost","listValue":14327.0,"discount":10.0,"netValue":12893.8,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0049","created":"2026-01-10","closed":"2026-04-17","region":"North America","city":"Austin","rep":"Olivia Smith","product":"Analytics Pro","stage":"Proposal","listValue":12515.0,"discount":13.0,"netValue":10882.43,"probability":0.45,"weightedPipeline":4897.09},{"id":"DEAL-0050","created":"2025-11-19","closed":"2026-02-01","region":"Asia-Pacific","city":"Melbourne","rep":"Lucas Wong","product":"Analytics Pro","stage":"Closed Won","listValue":12306.0,"discount":8.2,"netValue":11291.0,"probability":1.0,"weightedPipeline":11291.0},{"id":"DEAL-0051","created":"2025-12-11","closed":"2026-02-26","region":"Europe","city":"Berlin","rep":"Daniel Brown","product":"CRM Suite","stage":"Proposal","listValue":24432.0,"discount":13.5,"netValue":21142.27,"probability":0.45,"weightedPipeline":9514.02},{"id":"DEAL-0052","created":"2026-05-06","closed":"2026-08-10","region":"Latin America","city":"S\u00e3o Paulo","rep":"Diego Torres","product":"Analytics Pro","stage":"Closed Lost","listValue":24907.0,"discount":10.4,"netValue":22320.08,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0053","created":"2026-03-21","closed":"2026-05-08","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"Enterprise Platform","stage":"Closed Won","listValue":44018.0,"discount":3.5,"netValue":42456.85,"probability":1.0,"weightedPipeline":42456.85},{"id":"DEAL-0054","created":"2025-12-01","closed":"2026-02-12","region":"North America","city":"New York","rep":"Noah Williams","product":"Enterprise Platform","stage":"Closed Won","listValue":32886.0,"discount":12.9,"netValue":28635.21,"probability":1.0,"weightedPipeline":28635.21},{"id":"DEAL-0055","created":"2026-03-31","closed":"2026-07-23","region":"Latin America","city":"Santiago","rep":"Mateo Garcia","product":"CRM Suite","stage":"Qualified","listValue":24068.0,"discount":10.4,"netValue":21558.39,"probability":0.25,"weightedPipeline":5389.6},{"id":"DEAL-0056","created":"2026-04-25","closed":"2026-05-11","region":"North America","city":"Austin","rep":"Liam Carter","product":"Automation Plus","stage":"Closed Lost","listValue":7937.0,"discount":5.2,"netValue":7526.72,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0057","created":"2026-01-13","closed":"2026-05-04","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"CRM Suite","stage":"Closed Won","listValue":14392.0,"discount":8.8,"netValue":13131.47,"probability":1.0,"weightedPipeline":13131.47},{"id":"DEAL-0058","created":"2025-12-16","closed":"2026-01-11","region":"Asia-Pacific","city":"Singapore","rep":"Mia Chen","product":"Enterprise Platform","stage":"Closed Won","listValue":42467.0,"discount":8.8,"netValue":38713.96,"probability":1.0,"weightedPipeline":38713.96},{"id":"DEAL-0059","created":"2026-01-20","closed":"2026-03-01","region":"Latin America","city":"Bogot\u00e1","rep":"Camila Silva","product":"Automation Plus","stage":"Proposal","listValue":17679.0,"discount":9.1,"netValue":16066.63,"probability":0.45,"weightedPipeline":7229.98},{"id":"DEAL-0060","created":"2025-12-18","closed":"2026-01-02","region":"North America","city":"Austin","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Lost","listValue":16157.0,"discount":5.9,"netValue":15197.82,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0061","created":"2026-03-03","closed":"2026-06-10","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Customer Success","stage":"Proposal","listValue":7998.0,"discount":4.3,"netValue":7655.13,"probability":0.45,"weightedPipeline":3444.81},{"id":"DEAL-0062","created":"2025-12-31","closed":"2026-01-28","region":"Latin America","city":"Santiago","rep":"Camila Silva","product":"Automation Plus","stage":"Closed Won","listValue":19680.0,"discount":3.9,"netValue":18908.12,"probability":1.0,"weightedPipeline":18908.12},{"id":"DEAL-0063","created":"2025-12-09","closed":"2026-01-13","region":"Europe","city":"Paris","rep":"Laura Wilson","product":"Automation Plus","stage":"Closed Won","listValue":12048.0,"discount":1.1,"netValue":11918.14,"probability":1.0,"weightedPipeline":11918.14},{"id":"DEAL-0064","created":"2025-12-14","closed":"2026-01-02","region":"North America","city":"Chicago","rep":"Emma Johnson","product":"Enterprise Platform","stage":"Closed Won","listValue":30099.0,"discount":2.8,"netValue":29244.84,"probability":1.0,"weightedPipeline":29244.84},{"id":"DEAL-0065","created":"2026-03-21","closed":"2026-05-23","region":"Latin America","city":"Bogot\u00e1","rep":"Mateo Garcia","product":"Analytics Pro","stage":"Closed Won","listValue":15168.0,"discount":2.7,"netValue":14755.28,"probability":1.0,"weightedPipeline":14755.28},{"id":"DEAL-0066","created":"2026-01-26","closed":"2026-04-11","region":"Asia-Pacific","city":"Tokyo","rep":"Ethan Lee","product":"Automation Plus","stage":"Qualified","listValue":16275.0,"discount":5.6,"netValue":15358.9,"probability":0.25,"weightedPipeline":3839.72},{"id":"DEAL-0067","created":"2026-06-05","closed":"2026-08-08","region":"Asia-Pacific","city":"Tokyo","rep":"Ethan Lee","product":"Enterprise Platform","stage":"Closed Lost","listValue":45300.0,"discount":8.4,"netValue":41497.02,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0068","created":"2026-01-16","closed":"2026-04-07","region":"North America","city":"New York","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Won","listValue":23036.0,"discount":8.3,"netValue":21116.58,"probability":1.0,"weightedPipeline":21116.58},{"id":"DEAL-0069","created":"2026-01-14","closed":"2026-03-13","region":"Europe","city":"Berlin","rep":"Sophie Martin","product":"Analytics Pro","stage":"Closed Won","listValue":8298.0,"discount":5.2,"netValue":7869.38,"probability":1.0,"weightedPipeline":7869.38},{"id":"DEAL-0070","created":"2026-02-27","closed":"2026-05-21","region":"Europe","city":"London","rep":"Sophie Martin","product":"Automation Plus","stage":"Negotiation","listValue":16225.0,"discount":5.9,"netValue":15273.8,"probability":0.65,"weightedPipeline":9927.97},{"id":"DEAL-0071","created":"2026-06-12","closed":"2026-08-19","region":"North America","city":"Austin","rep":"Emma Johnson","product":"Automation Plus","stage":"Closed Lost","listValue":10974.0,"discount":17.4,"netValue":9065.55,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0072","created":"2026-01-12","closed":"2026-03-01","region":"Asia-Pacific","city":"Melbourne","rep":"Mia Chen","product":"Enterprise Platform","stage":"Closed Lost","listValue":41511.0,"discount":3.9,"netValue":39899.51,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0073","created":"2025-12-06","closed":"2026-01-19","region":"Asia-Pacific","city":"Sydney","rep":"Ethan Lee","product":"Analytics Pro","stage":"Proposal","listValue":21114.0,"discount":8.5,"netValue":19326.46,"probability":0.45,"weightedPipeline":8696.91},{"id":"DEAL-0074","created":"2026-03-07","closed":"2026-06-19","region":"North America","city":"New York","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Won","listValue":13011.0,"discount":0.0,"netValue":13011.0,"probability":1.0,"weightedPipeline":13011.0},{"id":"DEAL-0075","created":"2025-09-22","closed":"2026-01-19","region":"Europe","city":"London","rep":"Laura Wilson","product":"Automation Plus","stage":"Closed Won","listValue":9703.0,"discount":4.8,"netValue":9234.73,"probability":1.0,"weightedPipeline":9234.73},{"id":"DEAL-0076","created":"2026-03-06","closed":"2026-03-22","region":"Asia-Pacific","city":"Sydney","rep":"Ethan Lee","product":"Automation Plus","stage":"Closed Won","listValue":9497.0,"discount":7.4,"netValue":8794.42,"probability":1.0,"weightedPipeline":8794.42},{"id":"DEAL-0077","created":"2026-06-06","closed":"2026-08-18","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Analytics Pro","stage":"Proposal","listValue":14778.0,"discount":13.5,"netValue":12780.64,"probability":0.45,"weightedPipeline":5751.29},{"id":"DEAL-0078","created":"2026-04-17","closed":"2026-07-20","region":"Asia-Pacific","city":"Melbourne","rep":"Lucas Wong","product":"Analytics Pro","stage":"Closed Won","listValue":24569.0,"discount":12.8,"netValue":21419.21,"probability":1.0,"weightedPipeline":21419.21},{"id":"DEAL-0079","created":"2026-04-23","closed":"2026-06-01","region":"Europe","city":"Berlin","rep":"Daniel Brown","product":"Analytics Pro","stage":"Qualified","listValue":13595.0,"discount":8.8,"netValue":12397.37,"probability":0.25,"weightedPipeline":3099.34},{"id":"DEAL-0080","created":"2026-04-09","closed":"2026-07-21","region":"North America","city":"Toronto","rep":"Emma Johnson","product":"Automation Plus","stage":"Closed Won","listValue":6560.0,"discount":0.3,"netValue":6543.33,"probability":1.0,"weightedPipeline":6543.33},{"id":"DEAL-0081","created":"2026-04-18","closed":"2026-06-28","region":"Asia-Pacific","city":"Tokyo","rep":"Mia Chen","product":"Automation Plus","stage":"Closed Won","listValue":14438.0,"discount":3.0,"netValue":14009.79,"probability":1.0,"weightedPipeline":14009.79},{"id":"DEAL-0082","created":"2025-12-25","closed":"2026-04-14","region":"North America","city":"Austin","rep":"Noah Williams","product":"CRM Suite","stage":"Proposal","listValue":25778.0,"discount":6.7,"netValue":24063.34,"probability":0.45,"weightedPipeline":10828.5},{"id":"DEAL-0083","created":"2026-03-11","closed":"2026-05-31","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"CRM Suite","stage":"Closed Won","listValue":18667.0,"discount":8.3,"netValue":17110.7,"probability":1.0,"weightedPipeline":17110.7},{"id":"DEAL-0084","created":"2026-02-23","closed":"2026-04-11","region":"North America","city":"Toronto","rep":"Emma Johnson","product":"Analytics Pro","stage":"Qualified","listValue":17252.0,"discount":9.2,"netValue":15665.9,"probability":0.25,"weightedPipeline":3916.47},{"id":"DEAL-0085","created":"2026-04-23","closed":"2026-07-12","region":"Europe","city":"London","rep":"Laura Wilson","product":"Analytics Pro","stage":"Closed Lost","listValue":13789.0,"discount":1.2,"netValue":13626.19,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0086","created":"2026-01-05","closed":"2026-04-21","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"Enterprise Platform","stage":"Qualified","listValue":21250.0,"discount":5.8,"netValue":20012.21,"probability":0.25,"weightedPipeline":5003.05},{"id":"DEAL-0087","created":"2025-09-30","closed":"2026-01-26","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"CRM Suite","stage":"Closed Lost","listValue":18975.0,"discount":13.4,"netValue":16423.91,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0088","created":"2026-01-26","closed":"2026-05-02","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Customer Success","stage":"Closed Won","listValue":10855.0,"discount":1.9,"netValue":10651.39,"probability":1.0,"weightedPipeline":10651.39},{"id":"DEAL-0089","created":"2026-05-13","closed":"2026-06-05","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"CRM Suite","stage":"Closed Won","listValue":13350.0,"discount":4.7,"netValue":12723.91,"probability":1.0,"weightedPipeline":12723.91},{"id":"DEAL-0090","created":"2026-07-28","closed":"2026-08-17","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"Enterprise Platform","stage":"Closed Won","listValue":48568.0,"discount":0.3,"netValue":48442.88,"probability":1.0,"weightedPipeline":48442.88},{"id":"DEAL-0091","created":"2025-12-27","closed":"2026-04-05","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Automation Plus","stage":"Proposal","listValue":16573.0,"discount":1.9,"netValue":16263.17,"probability":0.45,"weightedPipeline":7318.43},{"id":"DEAL-0092","created":"2025-12-09","closed":"2026-03-05","region":"North America","city":"New York","rep":"Noah Williams","product":"Automation Plus","stage":"Closed Won","listValue":13446.0,"discount":8.1,"netValue":12360.15,"probability":1.0,"weightedPipeline":12360.15},{"id":"DEAL-0093","created":"2026-03-16","closed":"2026-05-06","region":"North America","city":"Toronto","rep":"Noah Williams","product":"Enterprise Platform","stage":"Closed Won","listValue":53732.0,"discount":0.0,"netValue":53732.0,"probability":1.0,"weightedPipeline":53732.0},{"id":"DEAL-0094","created":"2026-06-23","closed":"2026-07-27","region":"Latin America","city":"Mexico City","rep":"Diego Torres","product":"Automation Plus","stage":"Closed Won","listValue":13905.0,"discount":6.2,"netValue":13037.29,"probability":1.0,"weightedPipeline":13037.29},{"id":"DEAL-0095","created":"2026-05-10","closed":"2026-07-06","region":"North America","city":"Toronto","rep":"Olivia Smith","product":"Automation Plus","stage":"Qualified","listValue":17464.0,"discount":7.7,"netValue":16121.4,"probability":0.25,"weightedPipeline":4030.35},{"id":"DEAL-0096","created":"2026-01-08","closed":"2026-04-29","region":"North America","city":"Chicago","rep":"Emma Johnson","product":"Enterprise Platform","stage":"Closed Lost","listValue":31058.0,"discount":7.7,"netValue":28679.71,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0097","created":"2026-01-11","closed":"2026-03-14","region":"Europe","city":"London","rep":"Daniel Brown","product":"CRM Suite","stage":"Closed Won","listValue":17377.0,"discount":8.3,"netValue":15938.6,"probability":1.0,"weightedPipeline":15938.6},{"id":"DEAL-0098","created":"2026-07-11","closed":"2026-08-24","region":"Asia-Pacific","city":"Sydney","rep":"Lucas Wong","product":"CRM Suite","stage":"Negotiation","listValue":13848.0,"discount":3.4,"netValue":13378.51,"probability":0.65,"weightedPipeline":8696.03},{"id":"DEAL-0099","created":"2025-12-06","closed":"2026-02-21","region":"Latin America","city":"S\u00e3o Paulo","rep":"Mateo Garcia","product":"CRM Suite","stage":"Closed Lost","listValue":26892.0,"discount":0.0,"netValue":26892.0,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0100","created":"2025-11-03","closed":"2026-01-15","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Analytics Pro","stage":"Closed Won","listValue":21911.0,"discount":16.5,"netValue":18289.02,"probability":1.0,"weightedPipeline":18289.02},{"id":"DEAL-0101","created":"2025-11-23","closed":"2026-03-03","region":"Asia-Pacific","city":"Melbourne","rep":"Mia Chen","product":"CRM Suite","stage":"Qualified","listValue":27750.0,"discount":4.9,"netValue":26386.17,"probability":0.25,"weightedPipeline":6596.54},{"id":"DEAL-0102","created":"2025-11-23","closed":"2026-03-18","region":"Latin America","city":"Santiago","rep":"Mateo Garcia","product":"Analytics Pro","stage":"Closed Won","listValue":21700.0,"discount":5.2,"netValue":20579.27,"probability":1.0,"weightedPipeline":20579.27},{"id":"DEAL-0103","created":"2025-12-04","closed":"2026-01-13","region":"Europe","city":"Berlin","rep":"James Taylor","product":"Analytics Pro","stage":"Closed Won","listValue":7461.0,"discount":3.9,"netValue":7172.23,"probability":1.0,"weightedPipeline":7172.23},{"id":"DEAL-0104","created":"2026-04-08","closed":"2026-06-02","region":"North America","city":"Toronto","rep":"Noah Williams","product":"CRM Suite","stage":"Closed Won","listValue":30677.0,"discount":2.9,"netValue":29794.5,"probability":1.0,"weightedPipeline":29794.5},{"id":"DEAL-0105","created":"2026-01-22","closed":"2026-02-06","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Won","listValue":20614.0,"discount":9.6,"netValue":18637.13,"probability":1.0,"weightedPipeline":18637.13},{"id":"DEAL-0106","created":"2026-02-08","closed":"2026-04-09","region":"North America","city":"Austin","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Lost","listValue":17013.0,"discount":0.7,"netValue":16886.07,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0107","created":"2026-05-02","closed":"2026-07-27","region":"Asia-Pacific","city":"Melbourne","rep":"Ethan Lee","product":"Analytics Pro","stage":"Closed Won","listValue":23279.0,"discount":1.0,"netValue":23043.08,"probability":1.0,"weightedPipeline":23043.08},{"id":"DEAL-0108","created":"2026-01-16","closed":"2026-02-15","region":"North America","city":"Toronto","rep":"Olivia Smith","product":"Enterprise Platform","stage":"Closed Won","listValue":32183.0,"discount":8.8,"netValue":29353.71,"probability":1.0,"weightedPipeline":29353.71},{"id":"DEAL-0109","created":"2026-01-11","closed":"2026-02-06","region":"North America","city":"New York","rep":"Liam Carter","product":"Enterprise Platform","stage":"Closed Won","listValue":43361.0,"discount":10.2,"netValue":38926.02,"probability":1.0,"weightedPipeline":38926.02},{"id":"DEAL-0110","created":"2025-11-25","closed":"2026-03-09","region":"Asia-Pacific","city":"Singapore","rep":"Ethan Lee","product":"Automation Plus","stage":"Proposal","listValue":11402.0,"discount":7.4,"netValue":10558.69,"probability":0.45,"weightedPipeline":4751.41},{"id":"DEAL-0111","created":"2026-03-13","closed":"2026-05-14","region":"Europe","city":"London","rep":"Daniel Brown","product":"Customer Success","stage":"Closed Won","listValue":9588.0,"discount":5.8,"netValue":9031.61,"probability":1.0,"weightedPipeline":9031.61},{"id":"DEAL-0112","created":"2025-11-11","closed":"2026-01-28","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"CRM Suite","stage":"Closed Won","listValue":18474.0,"discount":9.6,"netValue":16708.16,"probability":1.0,"weightedPipeline":16708.16},{"id":"DEAL-0113","created":"2026-03-18","closed":"2026-04-03","region":"North America","city":"Toronto","rep":"Olivia Smith","product":"CRM Suite","stage":"Closed Won","listValue":27821.0,"discount":0.0,"netValue":27821.0,"probability":1.0,"weightedPipeline":27821.0},{"id":"DEAL-0114","created":"2025-11-20","closed":"2026-02-05","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"Automation Plus","stage":"Closed Won","listValue":21094.0,"discount":8.0,"netValue":19402.08,"probability":1.0,"weightedPipeline":19402.08},{"id":"DEAL-0115","created":"2026-02-18","closed":"2026-03-05","region":"North America","city":"New York","rep":"Noah Williams","product":"Automation Plus","stage":"Closed Lost","listValue":16399.0,"discount":1.8,"netValue":16105.56,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0116","created":"2026-01-29","closed":"2026-04-10","region":"North America","city":"Austin","rep":"Olivia Smith","product":"Automation Plus","stage":"Proposal","listValue":15040.0,"discount":7.2,"netValue":13960.6,"probability":0.45,"weightedPipeline":6282.27},{"id":"DEAL-0117","created":"2026-05-13","closed":"2026-08-23","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Analytics Pro","stage":"Closed Won","listValue":12148.0,"discount":8.6,"netValue":11107.52,"probability":1.0,"weightedPipeline":11107.52},{"id":"DEAL-0118","created":"2025-12-03","closed":"2026-02-14","region":"North America","city":"Chicago","rep":"Emma Johnson","product":"Analytics Pro","stage":"Closed Won","listValue":22800.0,"discount":3.6,"netValue":21974.68,"probability":1.0,"weightedPipeline":21974.68},{"id":"DEAL-0119","created":"2025-12-08","closed":"2026-02-05","region":"Europe","city":"Paris","rep":"James Taylor","product":"Automation Plus","stage":"Negotiation","listValue":18877.0,"discount":2.0,"netValue":18495.08,"probability":0.65,"weightedPipeline":12021.8},{"id":"DEAL-0120","created":"2026-03-19","closed":"2026-07-05","region":"Europe","city":"London","rep":"James Taylor","product":"Customer Success","stage":"Closed Won","listValue":12682.0,"discount":4.5,"netValue":12112.87,"probability":1.0,"weightedPipeline":12112.87},{"id":"DEAL-0121","created":"2026-04-26","closed":"2026-08-09","region":"Europe","city":"Paris","rep":"Sophie Martin","product":"Analytics Pro","stage":"Closed Won","listValue":12667.0,"discount":12.8,"netValue":11051.82,"probability":1.0,"weightedPipeline":11051.82},{"id":"DEAL-0122","created":"2026-01-31","closed":"2026-04-10","region":"Latin America","city":"S\u00e3o Paulo","rep":"Camila Silva","product":"CRM Suite","stage":"Proposal","listValue":12828.0,"discount":7.1,"netValue":11914.18,"probability":0.45,"weightedPipeline":5361.38},{"id":"DEAL-0123","created":"2026-03-04","closed":"2026-06-17","region":"Asia-Pacific","city":"Tokyo","rep":"Mia Chen","product":"Customer Success","stage":"Closed Won","listValue":16215.0,"discount":5.5,"netValue":15326.29,"probability":1.0,"weightedPipeline":15326.29},{"id":"DEAL-0124","created":"2026-07-03","closed":"2026-08-26","region":"Asia-Pacific","city":"Singapore","rep":"Mia Chen","product":"Analytics Pro","stage":"Closed Won","listValue":26598.0,"discount":14.6,"netValue":22709.31,"probability":1.0,"weightedPipeline":22709.31},{"id":"DEAL-0125","created":"2026-02-05","closed":"2026-04-03","region":"Asia-Pacific","city":"Melbourne","rep":"Lucas Wong","product":"CRM Suite","stage":"Closed Lost","listValue":26192.0,"discount":10.4,"netValue":23466.69,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0126","created":"2026-06-06","closed":"2026-07-04","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"CRM Suite","stage":"Closed Won","listValue":29451.0,"discount":8.1,"netValue":27061.26,"probability":1.0,"weightedPipeline":27061.26},{"id":"DEAL-0127","created":"2026-01-20","closed":"2026-04-24","region":"North America","city":"Chicago","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Won","listValue":27999.0,"discount":1.2,"netValue":27654.39,"probability":1.0,"weightedPipeline":27654.39},{"id":"DEAL-0128","created":"2026-03-09","closed":"2026-04-20","region":"Latin America","city":"Mexico City","rep":"Mateo Garcia","product":"Analytics Pro","stage":"Closed Lost","listValue":11718.0,"discount":4.7,"netValue":11171.88,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0129","created":"2026-01-16","closed":"2026-02-26","region":"North America","city":"Toronto","rep":"Emma Johnson","product":"Enterprise Platform","stage":"Closed Lost","listValue":42542.0,"discount":0.0,"netValue":42542.0,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0130","created":"2025-12-02","closed":"2026-03-27","region":"North America","city":"Austin","rep":"Liam Carter","product":"Enterprise Platform","stage":"Qualified","listValue":43942.0,"discount":2.6,"netValue":42819.03,"probability":0.25,"weightedPipeline":10704.76},{"id":"DEAL-0131","created":"2026-04-10","closed":"2026-06-28","region":"North America","city":"New York","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Won","listValue":21411.0,"discount":0.2,"netValue":21371.6,"probability":1.0,"weightedPipeline":21371.6},{"id":"DEAL-0132","created":"2026-02-03","closed":"2026-05-06","region":"Europe","city":"London","rep":"Laura Wilson","product":"Analytics Pro","stage":"Proposal","listValue":16541.0,"discount":4.3,"netValue":15830.41,"probability":0.45,"weightedPipeline":7123.68},{"id":"DEAL-0133","created":"2026-02-01","closed":"2026-05-25","region":"North America","city":"Toronto","rep":"Noah Williams","product":"CRM Suite","stage":"Negotiation","listValue":24615.0,"discount":13.4,"netValue":21328.13,"probability":0.65,"weightedPipeline":13863.28},{"id":"DEAL-0134","created":"2026-04-09","closed":"2026-06-06","region":"North America","city":"Austin","rep":"Emma Johnson","product":"Analytics Pro","stage":"Proposal","listValue":18327.0,"discount":4.0,"netValue":17595.21,"probability":0.45,"weightedPipeline":7917.84},{"id":"DEAL-0135","created":"2026-02-28","closed":"2026-05-09","region":"Europe","city":"London","rep":"Sophie Martin","product":"Automation Plus","stage":"Proposal","listValue":19080.0,"discount":3.1,"netValue":18479.3,"probability":0.45,"weightedPipeline":8315.68},{"id":"DEAL-0136","created":"2026-01-10","closed":"2026-03-20","region":"North America","city":"New York","rep":"Liam Carter","product":"Analytics Pro","stage":"Proposal","listValue":13942.0,"discount":4.7,"netValue":13284.75,"probability":0.45,"weightedPipeline":5978.14},{"id":"DEAL-0137","created":"2025-10-22","closed":"2026-02-13","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"Automation Plus","stage":"Closed Won","listValue":14181.0,"discount":7.0,"netValue":13184.92,"probability":1.0,"weightedPipeline":13184.92},{"id":"DEAL-0138","created":"2026-07-11","closed":"2026-07-29","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"Analytics Pro","stage":"Closed Won","listValue":20759.0,"discount":6.6,"netValue":19378.84,"probability":1.0,"weightedPipeline":19378.84},{"id":"DEAL-0139","created":"2026-02-26","closed":"2026-05-07","region":"North America","city":"Austin","rep":"Emma Johnson","product":"CRM Suite","stage":"Closed Won","listValue":26944.0,"discount":8.2,"netValue":24746.06,"probability":1.0,"weightedPipeline":24746.06},{"id":"DEAL-0140","created":"2026-03-29","closed":"2026-07-18","region":"North America","city":"Austin","rep":"Noah Williams","product":"Customer Success","stage":"Closed Won","listValue":4000.0,"discount":8.8,"netValue":3647.72,"probability":1.0,"weightedPipeline":3647.72},{"id":"DEAL-0141","created":"2026-02-24","closed":"2026-06-02","region":"Europe","city":"London","rep":"Laura Wilson","product":"CRM Suite","stage":"Closed Lost","listValue":21095.0,"discount":7.0,"netValue":19619.97,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0142","created":"2026-01-24","closed":"2026-03-09","region":"North America","city":"Austin","rep":"Emma Johnson","product":"CRM Suite","stage":"Closed Won","listValue":23341.0,"discount":1.5,"netValue":22981.31,"probability":1.0,"weightedPipeline":22981.31},{"id":"DEAL-0143","created":"2025-10-18","closed":"2026-02-06","region":"North America","city":"Toronto","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Lost","listValue":16676.0,"discount":7.9,"netValue":15359.85,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0144","created":"2026-02-03","closed":"2026-05-28","region":"North America","city":"Chicago","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Lost","listValue":21525.0,"discount":8.8,"netValue":19636.13,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0145","created":"2025-11-23","closed":"2026-03-11","region":"Europe","city":"London","rep":"Laura Wilson","product":"Automation Plus","stage":"Closed Won","listValue":16319.0,"discount":1.4,"netValue":16093.32,"probability":1.0,"weightedPipeline":16093.32},{"id":"DEAL-0146","created":"2026-04-29","closed":"2026-06-21","region":"Asia-Pacific","city":"Melbourne","rep":"Ethan Lee","product":"Automation Plus","stage":"Closed Won","listValue":13298.0,"discount":12.9,"netValue":11580.28,"probability":1.0,"weightedPipeline":11580.28},{"id":"DEAL-0147","created":"2026-01-21","closed":"2026-03-21","region":"Asia-Pacific","city":"Sydney","rep":"Ethan Lee","product":"Automation Plus","stage":"Closed Lost","listValue":17703.0,"discount":7.5,"netValue":16371.19,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0148","created":"2025-12-24","closed":"2026-03-19","region":"Asia-Pacific","city":"Sydney","rep":"Ethan Lee","product":"CRM Suite","stage":"Closed Won","listValue":27803.0,"discount":8.4,"netValue":25478.44,"probability":1.0,"weightedPipeline":25478.44},{"id":"DEAL-0149","created":"2026-05-01","closed":"2026-08-14","region":"Asia-Pacific","city":"Tokyo","rep":"Mia Chen","product":"Analytics Pro","stage":"Closed Won","listValue":12221.0,"discount":5.0,"netValue":11610.31,"probability":1.0,"weightedPipeline":11610.31},{"id":"DEAL-0150","created":"2025-12-14","closed":"2026-03-09","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Analytics Pro","stage":"Closed Won","listValue":16718.0,"discount":9.5,"netValue":15133.33,"probability":1.0,"weightedPipeline":15133.33},{"id":"DEAL-0151","created":"2026-05-18","closed":"2026-06-28","region":"Latin America","city":"S\u00e3o Paulo","rep":"Valentina Cruz","product":"Automation Plus","stage":"Qualified","listValue":7569.0,"discount":0.0,"netValue":7569.0,"probability":0.25,"weightedPipeline":1892.25},{"id":"DEAL-0152","created":"2026-03-14","closed":"2026-05-10","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Enterprise Platform","stage":"Negotiation","listValue":43745.0,"discount":8.9,"netValue":39833.92,"probability":0.65,"weightedPipeline":25892.05},{"id":"DEAL-0153","created":"2026-05-14","closed":"2026-07-25","region":"Latin America","city":"Bogot\u00e1","rep":"Diego Torres","product":"CRM Suite","stage":"Proposal","listValue":28834.0,"discount":3.2,"netValue":27916.84,"probability":0.45,"weightedPipeline":12562.58},{"id":"DEAL-0154","created":"2025-12-04","closed":"2026-03-17","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"CRM Suite","stage":"Qualified","listValue":18844.0,"discount":9.2,"netValue":17115.93,"probability":0.25,"weightedPipeline":4278.98},{"id":"DEAL-0155","created":"2026-05-08","closed":"2026-06-17","region":"Latin America","city":"Bogot\u00e1","rep":"Camila Silva","product":"Customer Success","stage":"Closed Lost","listValue":12296.0,"discount":1.5,"netValue":12112.7,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0156","created":"2026-02-27","closed":"2026-06-07","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"Analytics Pro","stage":"Closed Won","listValue":20081.0,"discount":12.8,"netValue":17507.38,"probability":1.0,"weightedPipeline":17507.38},{"id":"DEAL-0157","created":"2026-01-28","closed":"2026-02-26","region":"Latin America","city":"S\u00e3o Paulo","rep":"Valentina Cruz","product":"Analytics Pro","stage":"Proposal","listValue":12983.0,"discount":12.8,"netValue":11323.71,"probability":0.45,"weightedPipeline":5095.67},{"id":"DEAL-0158","created":"2025-11-09","closed":"2026-01-07","region":"Asia-Pacific","city":"Singapore","rep":"Mia Chen","product":"CRM Suite","stage":"Closed Won","listValue":14443.0,"discount":7.9,"netValue":13300.97,"probability":1.0,"weightedPipeline":13300.97},{"id":"DEAL-0159","created":"2026-01-17","closed":"2026-03-01","region":"Europe","city":"Amsterdam","rep":"James Taylor","product":"Enterprise Platform","stage":"Closed Won","listValue":44098.0,"discount":8.7,"netValue":40248.08,"probability":1.0,"weightedPipeline":40248.08},{"id":"DEAL-0160","created":"2026-02-19","closed":"2026-05-02","region":"Latin America","city":"Bogot\u00e1","rep":"Camila Silva","product":"Analytics Pro","stage":"Closed Won","listValue":10775.0,"discount":5.9,"netValue":10140.01,"probability":1.0,"weightedPipeline":10140.01},{"id":"DEAL-0161","created":"2026-01-02","closed":"2026-01-26","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"Automation Plus","stage":"Qualified","listValue":12687.0,"discount":6.7,"netValue":11832.95,"probability":0.25,"weightedPipeline":2958.24},{"id":"DEAL-0162","created":"2026-01-04","closed":"2026-03-30","region":"Asia-Pacific","city":"Melbourne","rep":"Aiko Tanaka","product":"CRM Suite","stage":"Closed Won","listValue":30780.0,"discount":9.4,"netValue":27888.72,"probability":1.0,"weightedPipeline":27888.72},{"id":"DEAL-0163","created":"2025-11-25","closed":"2026-02-26","region":"Europe","city":"Amsterdam","rep":"Daniel Brown","product":"Customer Success","stage":"Closed Won","listValue":9854.0,"discount":10.4,"netValue":8833.04,"probability":1.0,"weightedPipeline":8833.04},{"id":"DEAL-0164","created":"2026-02-17","closed":"2026-03-20","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Enterprise Platform","stage":"Proposal","listValue":42878.0,"discount":11.5,"netValue":37932.14,"probability":0.45,"weightedPipeline":17069.46},{"id":"DEAL-0165","created":"2026-01-06","closed":"2026-01-24","region":"Europe","city":"London","rep":"Daniel Brown","product":"Analytics Pro","stage":"Closed Won","listValue":18014.0,"discount":6.1,"netValue":16922.95,"probability":1.0,"weightedPipeline":16922.95},{"id":"DEAL-0166","created":"2026-03-03","closed":"2026-05-13","region":"Asia-Pacific","city":"Melbourne","rep":"Mia Chen","product":"Analytics Pro","stage":"Proposal","listValue":16858.0,"discount":3.4,"netValue":16280.92,"probability":0.45,"weightedPipeline":7326.41},{"id":"DEAL-0167","created":"2025-12-13","closed":"2026-02-18","region":"Asia-Pacific","city":"Singapore","rep":"Aiko Tanaka","product":"CRM Suite","stage":"Closed Won","listValue":31730.0,"discount":7.1,"netValue":29461.65,"probability":1.0,"weightedPipeline":29461.65},{"id":"DEAL-0168","created":"2026-07-23","closed":"2026-08-19","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"CRM Suite","stage":"Closed Won","listValue":11990.0,"discount":7.1,"netValue":11143.73,"probability":1.0,"weightedPipeline":11143.73},{"id":"DEAL-0169","created":"2026-06-25","closed":"2026-07-24","region":"North America","city":"New York","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Won","listValue":22821.0,"discount":10.9,"netValue":20344.78,"probability":1.0,"weightedPipeline":20344.78},{"id":"DEAL-0170","created":"2026-03-16","closed":"2026-04-20","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"CRM Suite","stage":"Qualified","listValue":24008.0,"discount":0.0,"netValue":24008.0,"probability":0.25,"weightedPipeline":6002.0},{"id":"DEAL-0171","created":"2025-12-23","closed":"2026-04-03","region":"North America","city":"Chicago","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Lost","listValue":14956.0,"discount":3.6,"netValue":14424.07,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0172","created":"2026-01-12","closed":"2026-03-11","region":"Asia-Pacific","city":"Singapore","rep":"Ethan Lee","product":"Analytics Pro","stage":"Closed Lost","listValue":12621.0,"discount":6.5,"netValue":11796.54,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0173","created":"2025-12-22","closed":"2026-02-08","region":"Asia-Pacific","city":"Melbourne","rep":"Aiko Tanaka","product":"Automation Plus","stage":"Closed Won","listValue":15523.0,"discount":8.7,"netValue":14177.17,"probability":1.0,"weightedPipeline":14177.17},{"id":"DEAL-0174","created":"2026-04-14","closed":"2026-07-05","region":"Europe","city":"Paris","rep":"Laura Wilson","product":"Analytics Pro","stage":"Closed Won","listValue":17950.0,"discount":5.7,"netValue":16920.53,"probability":1.0,"weightedPipeline":16920.53},{"id":"DEAL-0175","created":"2026-02-14","closed":"2026-03-23","region":"North America","city":"Austin","rep":"Noah Williams","product":"CRM Suite","stage":"Qualified","listValue":30045.0,"discount":10.0,"netValue":27040.35,"probability":0.25,"weightedPipeline":6760.09},{"id":"DEAL-0176","created":"2025-11-28","closed":"2026-01-26","region":"Europe","city":"London","rep":"Daniel Brown","product":"Automation Plus","stage":"Closed Won","listValue":20234.0,"discount":1.7,"netValue":19888.03,"probability":1.0,"weightedPipeline":19888.03},{"id":"DEAL-0177","created":"2026-03-16","closed":"2026-05-07","region":"North America","city":"New York","rep":"Emma Johnson","product":"Enterprise Platform","stage":"Closed Won","listValue":36195.0,"discount":3.5,"netValue":34934.7,"probability":1.0,"weightedPipeline":34934.7},{"id":"DEAL-0178","created":"2026-06-04","closed":"2026-06-30","region":"North America","city":"Chicago","rep":"Noah Williams","product":"Analytics Pro","stage":"Qualified","listValue":17129.0,"discount":0.0,"netValue":17129.0,"probability":0.25,"weightedPipeline":4282.25},{"id":"DEAL-0179","created":"2026-04-07","closed":"2026-06-16","region":"North America","city":"Chicago","rep":"Liam Carter","product":"Analytics Pro","stage":"Negotiation","listValue":24200.0,"discount":12.2,"netValue":21256.73,"probability":0.65,"weightedPipeline":13816.87},{"id":"DEAL-0180","created":"2026-05-01","closed":"2026-08-08","region":"Latin America","city":"S\u00e3o Paulo","rep":"Mateo Garcia","product":"CRM Suite","stage":"Qualified","listValue":28372.0,"discount":9.2,"netValue":25750.95,"probability":0.25,"weightedPipeline":6437.74},{"id":"DEAL-0181","created":"2026-03-26","closed":"2026-04-23","region":"North America","city":"Austin","rep":"Noah Williams","product":"CRM Suite","stage":"Closed Won","listValue":24519.0,"discount":3.8,"netValue":23579.95,"probability":1.0,"weightedPipeline":23579.95},{"id":"DEAL-0182","created":"2026-04-14","closed":"2026-06-10","region":"North America","city":"New York","rep":"Emma Johnson","product":"Analytics Pro","stage":"Closed Lost","listValue":23976.0,"discount":13.7,"netValue":20683.05,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0183","created":"2026-01-04","closed":"2026-03-07","region":"Europe","city":"Paris","rep":"James Taylor","product":"Enterprise Platform","stage":"Closed Won","listValue":26435.0,"discount":0.8,"netValue":26233.44,"probability":1.0,"weightedPipeline":26233.44},{"id":"DEAL-0184","created":"2025-11-24","closed":"2026-01-17","region":"Europe","city":"Berlin","rep":"Daniel Brown","product":"Automation Plus","stage":"Closed Won","listValue":12442.0,"discount":10.1,"netValue":11185.61,"probability":1.0,"weightedPipeline":11185.61},{"id":"DEAL-0185","created":"2026-03-29","closed":"2026-07-01","region":"North America","city":"New York","rep":"Liam Carter","product":"Automation Plus","stage":"Closed Won","listValue":15343.0,"discount":5.2,"netValue":14543.42,"probability":1.0,"weightedPipeline":14543.42},{"id":"DEAL-0186","created":"2026-02-13","closed":"2026-06-07","region":"North America","city":"Austin","rep":"Olivia Smith","product":"Enterprise Platform","stage":"Negotiation","listValue":47598.0,"discount":13.1,"netValue":41339.88,"probability":0.65,"weightedPipeline":26870.92},{"id":"DEAL-0187","created":"2026-05-26","closed":"2026-08-08","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"Automation Plus","stage":"Closed Won","listValue":15082.0,"discount":13.5,"netValue":13048.9,"probability":1.0,"weightedPipeline":13048.9},{"id":"DEAL-0188","created":"2026-02-09","closed":"2026-05-17","region":"North America","city":"Chicago","rep":"Liam Carter","product":"Enterprise Platform","stage":"Closed Won","listValue":24658.0,"discount":7.2,"netValue":22872.3,"probability":1.0,"weightedPipeline":22872.3},{"id":"DEAL-0189","created":"2026-01-09","closed":"2026-04-15","region":"North America","city":"Austin","rep":"Noah Williams","product":"CRM Suite","stage":"Closed Won","listValue":28945.0,"discount":5.2,"netValue":27427.19,"probability":1.0,"weightedPipeline":27427.19},{"id":"DEAL-0190","created":"2026-05-27","closed":"2026-08-12","region":"Europe","city":"Paris","rep":"Sophie Martin","product":"Enterprise Platform","stage":"Proposal","listValue":28433.0,"discount":2.4,"netValue":27759.1,"probability":0.45,"weightedPipeline":12491.59},{"id":"DEAL-0191","created":"2026-02-05","closed":"2026-06-03","region":"Latin America","city":"Mexico City","rep":"Valentina Cruz","product":"Analytics Pro","stage":"Closed Lost","listValue":20874.0,"discount":6.0,"netValue":19622.48,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0192","created":"2025-11-13","closed":"2026-02-23","region":"Europe","city":"Berlin","rep":"James Taylor","product":"CRM Suite","stage":"Closed Won","listValue":21914.0,"discount":10.2,"netValue":19674.77,"probability":1.0,"weightedPipeline":19674.77},{"id":"DEAL-0193","created":"2026-01-18","closed":"2026-04-15","region":"North America","city":"Toronto","rep":"Olivia Smith","product":"Enterprise Platform","stage":"Closed Lost","listValue":40252.0,"discount":1.1,"netValue":39825.42,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0194","created":"2026-06-11","closed":"2026-08-19","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"CRM Suite","stage":"Closed Won","listValue":14622.0,"discount":10.9,"netValue":13032.61,"probability":1.0,"weightedPipeline":13032.61},{"id":"DEAL-0195","created":"2025-12-22","closed":"2026-02-17","region":"North America","city":"New York","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Won","listValue":9211.0,"discount":10.5,"netValue":8243.28,"probability":1.0,"weightedPipeline":8243.28},{"id":"DEAL-0196","created":"2026-01-27","closed":"2026-03-28","region":"Asia-Pacific","city":"Melbourne","rep":"Ethan Lee","product":"Analytics Pro","stage":"Proposal","listValue":21078.0,"discount":6.1,"netValue":19782.8,"probability":0.45,"weightedPipeline":8902.26},{"id":"DEAL-0197","created":"2025-11-21","closed":"2026-02-18","region":"Europe","city":"London","rep":"Daniel Brown","product":"Automation Plus","stage":"Qualified","listValue":11360.0,"discount":8.3,"netValue":10416.28,"probability":0.25,"weightedPipeline":2604.07},{"id":"DEAL-0198","created":"2025-09-22","closed":"2026-01-02","region":"North America","city":"Austin","rep":"Olivia Smith","product":"Analytics Pro","stage":"Proposal","listValue":20631.0,"discount":8.4,"netValue":18895.83,"probability":0.45,"weightedPipeline":8503.12},{"id":"DEAL-0199","created":"2026-08-05","closed":"2026-08-26","region":"North America","city":"Chicago","rep":"Olivia Smith","product":"Enterprise Platform","stage":"Closed Won","listValue":38466.0,"discount":5.5,"netValue":36354.69,"probability":1.0,"weightedPipeline":36354.69},{"id":"DEAL-0200","created":"2026-02-25","closed":"2026-06-11","region":"Latin America","city":"Mexico City","rep":"Mateo Garcia","product":"Analytics Pro","stage":"Qualified","listValue":19764.0,"discount":12.3,"netValue":17330.16,"probability":0.25,"weightedPipeline":4332.54},{"id":"DEAL-0201","created":"2026-05-04","closed":"2026-08-10","region":"Asia-Pacific","city":"Melbourne","rep":"Mia Chen","product":"Enterprise Platform","stage":"Qualified","listValue":45485.0,"discount":6.9,"netValue":42345.26,"probability":0.25,"weightedPipeline":10586.32},{"id":"DEAL-0202","created":"2026-02-17","closed":"2026-04-20","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"Enterprise Platform","stage":"Negotiation","listValue":54687.0,"discount":0.0,"netValue":54687.0,"probability":0.65,"weightedPipeline":35546.55},{"id":"DEAL-0203","created":"2026-04-23","closed":"2026-06-23","region":"Europe","city":"Berlin","rep":"Daniel Brown","product":"CRM Suite","stage":"Closed Won","listValue":31492.0,"discount":8.3,"netValue":28863.8,"probability":1.0,"weightedPipeline":28863.8},{"id":"DEAL-0204","created":"2026-06-09","closed":"2026-07-16","region":"Latin America","city":"Bogot\u00e1","rep":"Diego Torres","product":"Analytics Pro","stage":"Closed Won","listValue":20163.0,"discount":14.4,"netValue":17249.59,"probability":1.0,"weightedPipeline":17249.59},{"id":"DEAL-0205","created":"2026-07-22","closed":"2026-08-12","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"Enterprise Platform","stage":"Closed Won","listValue":52181.0,"discount":6.2,"netValue":48954.27,"probability":1.0,"weightedPipeline":48954.27},{"id":"DEAL-0206","created":"2026-01-23","closed":"2026-05-02","region":"North America","city":"Chicago","rep":"Emma Johnson","product":"Enterprise Platform","stage":"Closed Lost","listValue":47611.0,"discount":9.1,"netValue":43300.87,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0207","created":"2026-02-07","closed":"2026-04-08","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"Enterprise Platform","stage":"Closed Won","listValue":53777.0,"discount":15.9,"netValue":45217.26,"probability":1.0,"weightedPipeline":45217.26},{"id":"DEAL-0208","created":"2025-11-23","closed":"2026-02-14","region":"Latin America","city":"Mexico City","rep":"Diego Torres","product":"Customer Success","stage":"Closed Won","listValue":11434.0,"discount":12.6,"netValue":9992.77,"probability":1.0,"weightedPipeline":9992.77},{"id":"DEAL-0209","created":"2026-05-30","closed":"2026-07-03","region":"Asia-Pacific","city":"Sydney","rep":"Aiko Tanaka","product":"Analytics Pro","stage":"Closed Won","listValue":21063.0,"discount":5.9,"netValue":19816.85,"probability":1.0,"weightedPipeline":19816.85},{"id":"DEAL-0210","created":"2025-11-19","closed":"2026-01-24","region":"North America","city":"Toronto","rep":"Olivia Smith","product":"CRM Suite","stage":"Closed Won","listValue":23499.0,"discount":0.0,"netValue":23499.0,"probability":1.0,"weightedPipeline":23499.0},{"id":"DEAL-0211","created":"2026-05-07","closed":"2026-05-27","region":"Europe","city":"Berlin","rep":"James Taylor","product":"Analytics Pro","stage":"Closed Won","listValue":11491.0,"discount":6.4,"netValue":10752.83,"probability":1.0,"weightedPipeline":10752.83},{"id":"DEAL-0212","created":"2026-03-31","closed":"2026-06-22","region":"Latin America","city":"Mexico City","rep":"Camila Silva","product":"Enterprise Platform","stage":"Closed Won","listValue":36892.0,"discount":9.0,"netValue":33557.11,"probability":1.0,"weightedPipeline":33557.11},{"id":"DEAL-0213","created":"2026-01-21","closed":"2026-04-15","region":"Asia-Pacific","city":"Sydney","rep":"Lucas Wong","product":"Automation Plus","stage":"Closed Lost","listValue":23106.0,"discount":14.1,"netValue":19838.52,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0214","created":"2025-10-11","closed":"2026-01-11","region":"Asia-Pacific","city":"Melbourne","rep":"Lucas Wong","product":"CRM Suite","stage":"Proposal","listValue":26758.0,"discount":7.2,"netValue":24841.85,"probability":0.45,"weightedPipeline":11178.83},{"id":"DEAL-0215","created":"2025-10-27","closed":"2026-01-28","region":"Europe","city":"London","rep":"Laura Wilson","product":"Customer Success","stage":"Closed Won","listValue":12295.0,"discount":6.9,"netValue":11440.95,"probability":1.0,"weightedPipeline":11440.95},{"id":"DEAL-0216","created":"2026-02-19","closed":"2026-04-05","region":"Latin America","city":"Mexico City","rep":"Valentina Cruz","product":"Analytics Pro","stage":"Closed Won","listValue":11180.0,"discount":13.8,"netValue":9634.54,"probability":1.0,"weightedPipeline":9634.54},{"id":"DEAL-0217","created":"2026-05-05","closed":"2026-07-09","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"Customer Success","stage":"Closed Won","listValue":14099.0,"discount":10.5,"netValue":12616.88,"probability":1.0,"weightedPipeline":12616.88},{"id":"DEAL-0218","created":"2026-01-14","closed":"2026-02-05","region":"North America","city":"Toronto","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Lost","listValue":23863.0,"discount":2.7,"netValue":23215.55,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0219","created":"2026-01-27","closed":"2026-03-08","region":"Europe","city":"Amsterdam","rep":"Sophie Martin","product":"Customer Success","stage":"Closed Won","listValue":13922.0,"discount":4.7,"netValue":13262.82,"probability":1.0,"weightedPipeline":13262.82},{"id":"DEAL-0220","created":"2025-12-26","closed":"2026-02-11","region":"Europe","city":"London","rep":"Sophie Martin","product":"CRM Suite","stage":"Closed Won","listValue":26992.0,"discount":6.8,"netValue":25149.13,"probability":1.0,"weightedPipeline":25149.13},{"id":"DEAL-0221","created":"2026-02-04","closed":"2026-05-10","region":"North America","city":"New York","rep":"Liam Carter","product":"CRM Suite","stage":"Closed Won","listValue":29373.0,"discount":0.3,"netValue":29293.49,"probability":1.0,"weightedPipeline":29293.49},{"id":"DEAL-0222","created":"2025-12-29","closed":"2026-04-16","region":"Latin America","city":"Mexico City","rep":"Mateo Garcia","product":"Automation Plus","stage":"Qualified","listValue":8180.0,"discount":0.0,"netValue":8180.0,"probability":0.25,"weightedPipeline":2045.0},{"id":"DEAL-0223","created":"2026-02-16","closed":"2026-04-23","region":"Latin America","city":"Santiago","rep":"Valentina Cruz","product":"CRM Suite","stage":"Closed Won","listValue":31191.0,"discount":0.0,"netValue":31191.0,"probability":1.0,"weightedPipeline":31191.0},{"id":"DEAL-0224","created":"2025-11-11","closed":"2026-02-17","region":"Europe","city":"Paris","rep":"Daniel Brown","product":"Automation Plus","stage":"Closed Won","listValue":10893.0,"discount":3.2,"netValue":10548.53,"probability":1.0,"weightedPipeline":10548.53},{"id":"DEAL-0225","created":"2026-05-17","closed":"2026-06-29","region":"Latin America","city":"Santiago","rep":"Diego Torres","product":"Enterprise Platform","stage":"Closed Won","listValue":39753.0,"discount":7.9,"netValue":36593.5,"probability":1.0,"weightedPipeline":36593.5},{"id":"DEAL-0226","created":"2026-01-19","closed":"2026-02-23","region":"Europe","city":"Amsterdam","rep":"Laura Wilson","product":"CRM Suite","stage":"Closed Won","listValue":19180.0,"discount":8.6,"netValue":17533.97,"probability":1.0,"weightedPipeline":17533.97},{"id":"DEAL-0227","created":"2026-05-25","closed":"2026-06-27","region":"North America","city":"Austin","rep":"Olivia Smith","product":"CRM Suite","stage":"Negotiation","listValue":15744.0,"discount":4.1,"netValue":15100.77,"probability":0.65,"weightedPipeline":9815.5},{"id":"DEAL-0228","created":"2026-03-03","closed":"2026-04-11","region":"Asia-Pacific","city":"Sydney","rep":"Lucas Wong","product":"Enterprise Platform","stage":"Negotiation","listValue":43204.0,"discount":2.4,"netValue":42161.63,"probability":0.65,"weightedPipeline":27405.06},{"id":"DEAL-0229","created":"2026-04-01","closed":"2026-07-06","region":"North America","city":"Austin","rep":"Liam Carter","product":"Analytics Pro","stage":"Closed Won","listValue":21415.0,"discount":7.1,"netValue":19894.42,"probability":1.0,"weightedPipeline":19894.42},{"id":"DEAL-0230","created":"2025-11-30","closed":"2026-03-29","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"Customer Success","stage":"Closed Won","listValue":8591.0,"discount":11.1,"netValue":7636.1,"probability":1.0,"weightedPipeline":7636.1},{"id":"DEAL-0231","created":"2025-12-20","closed":"2026-03-23","region":"North America","city":"New York","rep":"Emma Johnson","product":"CRM Suite","stage":"Closed Won","listValue":27301.0,"discount":6.5,"netValue":25520.28,"probability":1.0,"weightedPipeline":25520.28},{"id":"DEAL-0232","created":"2026-02-14","closed":"2026-05-07","region":"Europe","city":"London","rep":"Sophie Martin","product":"Analytics Pro","stage":"Closed Won","listValue":15868.0,"discount":1.4,"netValue":15652.18,"probability":1.0,"weightedPipeline":15652.18},{"id":"DEAL-0233","created":"2026-05-28","closed":"2026-08-27","region":"Asia-Pacific","city":"Melbourne","rep":"Aiko Tanaka","product":"CRM Suite","stage":"Qualified","listValue":25925.0,"discount":13.3,"netValue":22474.1,"probability":0.25,"weightedPipeline":5618.52},{"id":"DEAL-0234","created":"2026-01-13","closed":"2026-02-27","region":"Asia-Pacific","city":"Singapore","rep":"Lucas Wong","product":"CRM Suite","stage":"Closed Won","listValue":15469.0,"discount":12.4,"netValue":13545.82,"probability":1.0,"weightedPipeline":13545.82},{"id":"DEAL-0235","created":"2026-02-07","closed":"2026-03-08","region":"Asia-Pacific","city":"Melbourne","rep":"Aiko Tanaka","product":"Customer Success","stage":"Closed Won","listValue":12778.0,"discount":6.8,"netValue":11905.3,"probability":1.0,"weightedPipeline":11905.3},{"id":"DEAL-0236","created":"2025-12-20","closed":"2026-01-21","region":"Latin America","city":"Mexico City","rep":"Valentina Cruz","product":"Analytics Pro","stage":"Closed Won","listValue":9683.0,"discount":4.0,"netValue":9299.63,"probability":1.0,"weightedPipeline":9299.63},{"id":"DEAL-0237","created":"2025-12-11","closed":"2026-01-18","region":"Asia-Pacific","city":"Melbourne","rep":"Ethan Lee","product":"Analytics Pro","stage":"Proposal","listValue":18900.0,"discount":0.0,"netValue":18900.0,"probability":0.45,"weightedPipeline":8505.0},{"id":"DEAL-0238","created":"2025-10-26","closed":"2026-01-30","region":"North America","city":"Austin","rep":"Noah Williams","product":"CRM Suite","stage":"Negotiation","listValue":19015.0,"discount":6.9,"netValue":17696.91,"probability":0.65,"weightedPipeline":11502.99},{"id":"DEAL-0239","created":"2025-10-03","closed":"2026-01-12","region":"Latin America","city":"Bogot\u00e1","rep":"Camila Silva","product":"CRM Suite","stage":"Closed Lost","listValue":24049.0,"discount":1.1,"netValue":23780.72,"probability":0.0,"weightedPipeline":0.0},{"id":"DEAL-0240","created":"2026-02-15","closed":"2026-05-02","region":"Asia-Pacific","city":"Sydney","rep":"Mia Chen","product":"Analytics Pro","stage":"Closed Lost","listValue":11016.0,"discount":6.5,"netValue":10297.39,"probability":0.0,"weightedPipeline":0.0}]</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------------- */
+  /* Data                                                              */
+  /* ---------------------------------------------------------------- */
+  const DEALS = JSON.parse(document.getElementById('deals-data').textContent);
+  const WON = 'Closed Won', LOST = 'Closed Lost';
+  const OPEN_STAGES = new Set(['Qualified', 'Proposal', 'Negotiation']);
+  const REGIONS = [...new Set(DEALS.map(d => d.region))].sort();
+  const PRODUCTS = [...new Set(DEALS.map(d => d.product))].sort();
+
+  const METRICS = {
+    revenue:     { label: 'Revenue',       short: 'Revenue',   fmt: fmtCurrencyCompact, fmtFull: fmtCurrency,  higherBetter: true },
+    dealsClosed: { label: 'Deals Closed',  short: 'Deals',     fmt: fmtInt,             fmtFull: fmtInt,       higherBetter: true },
+    avgDealSize: { label: 'Avg Deal Size', short: 'Avg Deal',  fmt: fmtCurrencyCompact, fmtFull: fmtCurrency,  higherBetter: true },
+    winRate:     { label: 'Win Rate',      short: 'Win Rate',  fmt: fmtPercent,         fmtFull: fmtPercent,   higherBetter: true },
+  };
+  const METRIC_KEYS = Object.keys(METRICS);
+
+  const state = {
+    metric: 'revenue',
+    regions: new Set(REGIONS),
+    products: new Set(PRODUCTS),
+  };
+
+  /* ---------------------------------------------------------------- */
+  /* Formatters                                                        */
+  /* ---------------------------------------------------------------- */
+  function fmtCurrency(v) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v || 0);
+  }
+  function fmtCurrencyCompact(v) {
+    if (v === null || v === undefined) return '—';
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(v);
+  }
+  function fmtInt(v) {
+    if (v === null || v === undefined) return '—';
+    return new Intl.NumberFormat('en-US').format(v);
+  }
+  function fmtPercent(v) {
+    if (v === null || v === undefined) return '—';
+    return (v * 100).toFixed(1) + '%';
+  }
+  function fmtMonth(m) {
+    const [y, mo] = m.split('-').map(Number);
+    return new Date(y, mo - 1, 1).toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+  }
+  function fmtDate(d) {
+    const [y, mo, da] = d.split('-').map(Number);
+    return new Date(y, mo - 1, da).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Aggregation                                                       */
+  /* ---------------------------------------------------------------- */
+  function getFiltered() {
+    return DEALS.filter(d => state.regions.has(d.region) && state.products.has(d.product));
+  }
+
+  function summarize(deals) {
+    const won = deals.filter(d => d.stage === WON);
+    const lost = deals.filter(d => d.stage === LOST);
+    const open = deals.filter(d => OPEN_STAGES.has(d.stage));
+    const revenue = won.reduce((s, d) => s + d.netValue, 0);
+    const dealsClosed = won.length;
+    const avgDealSize = dealsClosed ? revenue / dealsClosed : 0;
+    const denom = dealsClosed + lost.length;
+    const winRate = denom ? dealsClosed / denom : null;
+    const pipeline = open.reduce((s, d) => s + d.weightedPipeline, 0);
+    const avgDiscount = won.length ? won.reduce((s, d) => s + d.discount, 0) / won.length : 0;
+    return { revenue, dealsClosed, avgDealSize, winRate, pipeline, openDeals: open.length, lostDeals: lost.length, totalDeals: deals.length, avgDiscount };
+  }
+
+  function groupBy(deals, keyFn) {
+    const map = new Map();
+    for (const d of deals) {
+      const k = keyFn(d);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(d);
+    }
+    const out = [];
+    for (const [k, rows] of map) out.push({ name: k, ...summarize(rows) });
+    return out;
+  }
+
+  function monthlySeries(deals) {
+    const map = new Map();
+    for (const d of deals) {
+      if (d.stage !== WON && d.stage !== LOST) continue;
+      const m = d.closed.slice(0, 7);
+      if (!map.has(m)) map.set(m, []);
+      map.get(m).push(d);
+    }
+    return [...map.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1)
+      .map(([month, rows]) => ({ month, ...summarize(rows) }));
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Tooltip                                                           */
+  /* ---------------------------------------------------------------- */
+  const tooltipEl = document.getElementById('tooltip');
+  function showTooltip(x, y, html) {
+    tooltipEl.innerHTML = html;
+    tooltipEl.style.left = x + 'px';
+    tooltipEl.style.top = (y - 10) + 'px';
+    tooltipEl.classList.add('show');
+  }
+  function hideTooltip() { tooltipEl.classList.remove('show'); }
+
+  /* ---------------------------------------------------------------- */
+  /* Toolbar: metric switch + chips                                    */
+  /* ---------------------------------------------------------------- */
+  const metricSwitchEl = document.getElementById('metricSwitch');
+  METRIC_KEYS.forEach(key => {
+    const btn = document.createElement('button');
+    btn.textContent = METRICS[key].short;
+    btn.dataset.key = key;
+    btn.addEventListener('click', () => { state.metric = key; render(); });
+    metricSwitchEl.appendChild(btn);
+  });
+
+  function buildChips(container, values, set, label) {
+    container.innerHTML = '';
+    const allBtn = document.createElement('button');
+    allBtn.className = 'chip';
+    allBtn.textContent = 'All ' + label;
+    allBtn.addEventListener('click', () => { values.forEach(v => set.add(v)); render(); });
+    container.appendChild(allBtn);
+    values.forEach(v => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = v;
+      chip.addEventListener('click', () => {
+        if (set.has(v) && set.size === 1) { values.forEach(x => set.add(x)); }
+        else if (set.has(v)) { set.delete(v); }
+        else { if (set.size === values.length) { set.clear(); set.add(v); } else { set.add(v); } }
+        render();
+      });
+      container.appendChild(chip);
+    });
+  }
+  buildChips(document.getElementById('regionChips'), REGIONS, state.regions, 'regions');
+  buildChips(document.getElementById('productChips'), PRODUCTS, state.products, 'products');
+
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    state.metric = 'revenue';
+    REGIONS.forEach(r => state.regions.add(r));
+    PRODUCTS.forEach(p => state.products.add(p));
+    render();
+  });
+
+  /* ---------------------------------------------------------------- */
+  /* Theme toggle                                                      */
+  /* ---------------------------------------------------------------- */
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('sp-theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    syncThemeIcon();
+  })();
+  function syncThemeIcon() {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    const dark = explicit ? explicit === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.getElementById('themeIconSun').style.display = dark ? 'none' : 'block';
+    document.getElementById('themeIconMoon').style.display = dark ? 'block' : 'none';
+  }
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const dark = current ? current === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('sp-theme', next); } catch (e) {}
+    syncThemeIcon();
+  });
+
+  /* ---------------------------------------------------------------- */
+  /* Bar list renderer                                                 */
+  /* ---------------------------------------------------------------- */
+  function renderBarList(container, rows, metricKey, opts) {
+    opts = opts || {};
+    const m = METRICS[metricKey];
+    const sorted = rows.filter(r => r[metricKey] !== null).sort((a, b) => b[metricKey] - a[metricKey]);
+    container.innerHTML = '';
+    if (!sorted.length) {
+      container.innerHTML = '<div class="empty-state">No data for the current filters.</div>';
+      return;
+    }
+    const max = Math.max(...sorted.map(r => r[metricKey]), 0.0001);
+    const topSet = opts.badges ? new Set(sorted.slice(0, 3).map(r => r.name)) : new Set();
+    const bottomSet = opts.badges && sorted.length > 3 ? new Set(sorted.slice(-3).map(r => r.name)) : new Set();
+    sorted.forEach((r, i) => {
+      const pct = Math.max((r[metricKey] / max) * 100, 2);
+      const intensity = 0.32 + 0.68 * (r[metricKey] / max);
+      const row = document.createElement('div');
+      row.className = 'barrow';
+      const badge = topSet.has(r.name) ? '<span class="badge-dot good" title="Top performer"></span>'
+        : bottomSet.has(r.name) ? '<span class="badge-dot bad" title="Needs attention"></span>' : '';
+      row.innerHTML = `
+        <div class="rlabel" title="${escapeHtml(r.name)}">${badge}${escapeHtml(r.name)}</div>
+        <div class="track"><div class="fill" style="width:${pct}%; opacity:${intensity.toFixed(2)}"></div></div>
+        <div class="rvalue tnum">${m.fmt(r[metricKey])}</div>`;
+      row.addEventListener('mouseenter', (e) => {
+        const rect = row.getBoundingClientRect();
+        showTooltip(rect.left + rect.width / 2, rect.top, tooltipHtml(r));
+      });
+      row.addEventListener('mousemove', (e) => {
+        const rect = row.getBoundingClientRect();
+        tooltipEl.style.left = (rect.left + rect.width / 2) + 'px';
+        tooltipEl.style.top = (rect.top - 10) + 'px';
+      });
+      row.addEventListener('mouseleave', hideTooltip);
+      container.appendChild(row);
+    });
+  }
+
+  function tooltipHtml(r) {
+    return `<div class="t-title">${escapeHtml(r.name)}</div>
+      <div class="t-row"><span>Revenue</span><b>&nbsp;${fmtCurrency(r.revenue)}</b></div>
+      <div class="t-row"><span>Deals closed</span><b>&nbsp;${fmtInt(r.dealsClosed)}</b></div>
+      <div class="t-row"><span>Avg deal size</span><b>&nbsp;${fmtCurrency(r.avgDealSize)}</b></div>
+      <div class="t-row"><span>Win rate</span><b>&nbsp;${fmtPercent(r.winRate)}</b></div>`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Trend chart (SVG line)                                            */
+  /* ---------------------------------------------------------------- */
+  function renderTrend(container, series, metricKey) {
+    const m = METRICS[metricKey];
+    container.innerHTML = '';
+    if (series.length < 2) {
+      container.innerHTML = '<div class="empty-state">Not enough months in this filter to chart a trend.</div>';
+      return;
+    }
+    const W = 460, H = 190, padL = 8, padR = 8, padT = 16, padB = 24;
+    const vals = series.map(s => s[metricKey] ?? 0);
+    const maxV = Math.max(...vals, 0.0001);
+    const minV = Math.min(0, Math.min(...vals));
+    const x = i => padL + (i / (series.length - 1)) * (W - padL - padR);
+    const y = v => H - padB - ((v - minV) / (maxV - minV || 1)) * (H - padT - padB);
+
+    const pts = series.map((s, i) => [x(i), y(s[metricKey] ?? 0)]);
+    const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const areaPath = linePath + ` L${pts[pts.length - 1][0].toFixed(1)},${(H - padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(H - padB).toFixed(1)} Z`;
+
+    const gridY = [0, 0.5, 1].map(f => padT + f * (H - padT - padB));
+
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" id="trendSvg" preserveAspectRatio="none" style="height:190px">
+      <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+      </linearGradient></defs>`;
+    gridY.forEach(gy => { svg += `<line class="gridline" x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}"/>`; });
+    svg += `<line class="baseline" x1="${padL}" y1="${(H - padB).toFixed(1)}" x2="${W - padR}" y2="${(H - padB).toFixed(1)}"/>`;
+    svg += `<path class="area" d="${areaPath}"/>`;
+    svg += `<path class="line" d="${linePath}"/>`;
+    pts.forEach((p, i) => {
+      const isLast = i === pts.length - 1;
+      svg += `<circle class="${isLast ? 'pt-end' : 'pt'}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${isLast ? 4.5 : 3}"/>`;
+    });
+    series.forEach((s, i) => {
+      if (i === 0 || i === series.length - 1 || i === Math.floor(series.length / 2)) {
+        svg += `<text class="axislabel" x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === series.length - 1 ? 'end' : 'middle'}">${fmtMonth(s.month)}</text>`;
+      }
+    });
+    svg += `<line class="crosshair" id="crosshairLine" x1="0" y1="${padT}" x2="0" y2="${H - padB}"/>`;
+    svg += `<circle class="hoverdot" id="hoverDot" r="4.5"/>`;
+    pts.forEach((p, i) => {
+      const bandW = (W - padL - padR) / series.length;
+      svg += `<rect class="hit" x="${(p[0] - bandW / 2).toFixed(1)}" y="${padT}" width="${bandW.toFixed(1)}" height="${H - padT - padB}" data-i="${i}"/>`;
+    });
+    svg += `</svg>`;
+    container.innerHTML = svg;
+
+    const svgEl = container.querySelector('#trendSvg');
+    const crosshair = container.querySelector('#crosshairLine');
+    const hoverDot = container.querySelector('#hoverDot');
+    svgEl.querySelectorAll('.hit').forEach(hit => {
+      hit.addEventListener('mouseenter', onHover);
+      hit.addEventListener('mousemove', onHover);
+      hit.addEventListener('mouseleave', () => { crosshair.style.opacity = 0; hoverDot.style.opacity = 0; hideTooltip(); });
+      function onHover(e) {
+        const i = +hit.dataset.i;
+        const p = pts[i];
+        crosshair.setAttribute('x1', p[0]); crosshair.setAttribute('x2', p[0]); crosshair.style.opacity = 1;
+        hoverDot.setAttribute('cx', p[0]); hoverDot.setAttribute('cy', p[1]); hoverDot.style.opacity = 1;
+        const rect = svgEl.getBoundingClientRect();
+        const scaleX = rect.width / W;
+        const px = rect.left + p[0] * scaleX;
+        const py = rect.top + p[1] * (rect.height / H);
+        const s = series[i];
+        showTooltip(px, py, `<div class="t-title">${fmtMonth(s.month)}</div>
+          <div class="t-row"><span>${m.label}</span><b>&nbsp;${m.fmtFull(s[metricKey])}</b></div>
+          <div class="t-row"><span>Deals closed</span><b>&nbsp;${fmtInt(s.dealsClosed)}</b></div>`);
+      }
+    });
+
+    // delta badge
+    const last = series[series.length - 1], prev = series[series.length - 2];
+    const lastV = last[metricKey] ?? 0, prevV = prev[metricKey] ?? 0;
+    const deltaPct = prevV !== 0 ? ((lastV - prevV) / Math.abs(prevV)) * 100 : 0;
+    const dir = deltaPct > 1 ? 'up' : deltaPct < -1 ? 'down' : 'flat';
+    const arrow = dir === 'up' ? '↑' : dir === 'down' ? '↓' : '→';
+    const sub = document.getElementById('trendSub');
+    sub.innerHTML = `${m.label} by month <span class="trend-delta ${dir}">${arrow} ${Math.abs(deltaPct).toFixed(0)}% vs prior month</span>`;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* KPI row                                                           */
+  /* ---------------------------------------------------------------- */
+  function renderKpis(summary) {
+    const row = document.getElementById('kpiRow');
+    row.innerHTML = '';
+    METRIC_KEYS.forEach(key => {
+      const m = METRICS[key];
+      const tile = document.createElement('button');
+      tile.className = 'kpi-tile' + (state.metric === key ? ' active' : '');
+      tile.innerHTML = `
+        <div class="kpi-label"><span>${m.label}</span><span class="kpi-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span></div>
+        <div class="kpi-value tnum">${m.fmt(summary[key])}</div>
+        <div class="kpi-sub">${key === 'revenue' ? summary.dealsClosed + ' deals closed' : key === 'dealsClosed' ? fmtCurrencyCompact(summary.revenue) + ' total' : key === 'avgDealSize' ? 'avg. discount ' + summary.avgDiscount.toFixed(1) + '%' : summary.lostDeals + ' lost deals'}</div>`;
+      tile.addEventListener('click', () => { state.metric = key; render(); });
+      row.appendChild(tile);
+    });
+    const pn = document.getElementById('pipelineNote');
+    pn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+      <b>${fmtCurrency(summary.pipeline)}</b> in weighted open pipeline across <b>${summary.openDeals}</b> active deals not yet closed.`;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Spotlight cards                                                   */
+  /* ---------------------------------------------------------------- */
+  function renderSpotlight(repRows, metricKey) {
+    const row = document.getElementById('spotlightRow');
+    const m = METRICS[metricKey];
+    const ranked = repRows.filter(r => r[metricKey] !== null).sort((a, b) => b[metricKey] - a[metricKey]);
+    row.innerHTML = '';
+    if (ranked.length < 2) { row.style.display = 'none'; return; }
+    row.style.display = '';
+    const top = ranked[0], bottom = ranked[ranked.length - 1];
+    row.innerHTML = `
+      <div class="spotlight good">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 100-10 5 5 0 000 10z"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div>
+        <div>
+          <div class="label">Top performer</div>
+          <div class="name">${escapeHtml(top.name)}</div>
+          <div class="detail">${m.label.toLowerCase()}: <b>${m.fmtFull(top[metricKey])}</b> · ${top.dealsClosed} deals closed · ${fmtPercent(top.winRate)} win rate</div>
+        </div>
+      </div>
+      <div class="spotlight bad">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+        <div>
+          <div class="label">Needs attention</div>
+          <div class="name">${escapeHtml(bottom.name)}</div>
+          <div class="detail">${m.label.toLowerCase()}: <b>${m.fmtFull(bottom[metricKey])}</b> · ${bottom.dealsClosed} deals closed · ${fmtPercent(bottom.winRate)} win rate</div>
+        </div>
+      </div>`;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Executive summary (computed narrative)                            */
+  /* ---------------------------------------------------------------- */
+  function scopeLabel() {
+    const allRegions = state.regions.size === REGIONS.length;
+    const allProducts = state.products.size === PRODUCTS.length;
+    if (allRegions && allProducts) return 'Across all regions and products';
+    const parts = [];
+    if (!allRegions) parts.push([...state.regions].join(' & '));
+    if (!allProducts) parts.push([...state.products].join(' & '));
+    return 'For ' + parts.join(', ');
+  }
+
+  function buildNarrative(filtered, summary, byRegion, byProduct, byRep, monthly, metricKey) {
+    const m = METRICS[metricKey];
+    const sentences1 = [];
+    const dateStart = monthly.length ? fmtMonth(monthly[0].month) : '';
+    const dateEnd = monthly.length ? fmtMonth(monthly[monthly.length - 1].month) : '';
+
+    sentences1.push(`${scopeLabel()}, closed-won revenue reached <b>${fmtCurrency(summary.revenue)}</b> from <b>${fmtInt(summary.dealsClosed)}</b> deals` +
+      (summary.winRate !== null ? `, a <b>${fmtPercent(summary.winRate)}</b> win rate` : '') +
+      (dateStart && dateEnd ? ` between ${dateStart} and ${dateEnd}.` : '.'));
+
+    if (monthly.length >= 2) {
+      const last = monthly[monthly.length - 1], prev = monthly[monthly.length - 2];
+      const lastV = last[metricKey] ?? 0, prevV = prev[metricKey] ?? 0;
+      const deltaPct = prevV !== 0 ? ((lastV - prevV) / Math.abs(prevV)) * 100 : 0;
+      const now = new Date();
+      const isCurrentMonth = last.month === `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const dir = deltaPct > 1 ? 'up' : deltaPct < -1 ? 'down' : 'holding steady';
+      const dirWord = dir === 'up' ? `<span class="flag-good">up ${Math.abs(deltaPct).toFixed(0)}%</span>` : dir === 'down' ? `<span class="flag-bad">down ${Math.abs(deltaPct).toFixed(0)}%</span>` : 'holding steady';
+      sentences1.push(`${m.label} in ${fmtMonth(last.month)}${isCurrentMonth ? ' (month in progress)' : ''} is ${dirWord} versus ${fmtMonth(prev.month)}.`);
+    }
+
+    const sentences2 = [];
+    if (byRegion.length > 1) {
+      const rSorted = byRegion.filter(r => r[metricKey] !== null).sort((a, b) => b[metricKey] - a[metricKey]);
+      if (rSorted.length) {
+        const bestR = rSorted[0], worstR = rSorted[rSorted.length - 1];
+        sentences2.push(`<b>${escapeHtml(bestR.name)}</b> leads on ${m.label.toLowerCase()} (${m.fmtFull(bestR[metricKey])})` +
+          (rSorted.length > 1 ? `, while <b>${escapeHtml(worstR.name)}</b> trails at ${m.fmtFull(worstR[metricKey])}` + (worstR.winRate !== null ? ` and a ${fmtPercent(worstR.winRate)} win rate` : '') + '.' : '.'));
+      }
+    }
+    const repRanked = byRep.filter(r => r[metricKey] !== null).sort((a, b) => b[metricKey] - a[metricKey]);
+    if (repRanked.length > 1) {
+      const topRep = repRanked[0], botRep = repRanked[repRanked.length - 1];
+      sentences2.push(`Among reps, <span class="flag-good">${escapeHtml(topRep.name)}</span> is the standout at ${m.fmtFull(topRep[metricKey])}; <span class="flag-bad">${escapeHtml(botRep.name)}</span> is furthest behind at ${m.fmtFull(botRep[metricKey])} and may be worth a check-in.`);
+    }
+    if (summary.openDeals > 0) {
+      sentences2.push(`${fmtCurrency(summary.pipeline)} of weighted pipeline remains open across ${summary.openDeals} active deals.`);
+    }
+
+    let html = `<p>${sentences1.join(' ')}</p>`;
+    if (sentences2.length) html += `<p>${sentences2.join(' ')}</p>`;
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Copy summary                                                      */
+  /* ---------------------------------------------------------------- */
+  document.getElementById('copySummary').addEventListener('click', function () {
+    const text = document.getElementById('summaryText').innerText;
+    const btn = this;
+    function done() {
+      btn.classList.add('copied');
+      btn.querySelector('span').textContent = 'Copied';
+      setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Copy'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+  });
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Table                                                             */
+  /* ---------------------------------------------------------------- */
+  let tableSort = { key: 'closed', dir: -1 };
+  document.querySelectorAll('#dealsTable th').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.key;
+      if (tableSort.key === key) tableSort.dir *= -1; else { tableSort.key = key; tableSort.dir = 1; }
+      renderTable();
+    });
+  });
+  document.getElementById('tableSearch').addEventListener('input', renderTable);
+
+  function stagePillClass(stage) {
+    if (stage === WON) return 'won'; if (stage === LOST) return 'lost'; return 'open';
+  }
+
+  function renderTable() {
+    const q = document.getElementById('tableSearch').value.trim().toLowerCase();
+    let rows = getFiltered();
+    if (q) {
+      rows = rows.filter(d => (d.id + d.rep + d.region + d.product + d.city + d.stage).toLowerCase().includes(q));
+    }
+    rows = rows.slice().sort((a, b) => {
+      const k = tableSort.key;
+      let av = a[k], bv = b[k];
+      if (typeof av === 'string') { av = av.toLowerCase(); bv = bv.toLowerCase(); }
+      if (av < bv) return -1 * tableSort.dir;
+      if (av > bv) return 1 * tableSort.dir;
+      return 0;
+    });
+    document.querySelectorAll('#dealsTable th').forEach(th => {
+      th.classList.toggle('sorted', th.dataset.key === tableSort.key);
+      th.querySelector('.arrow').textContent = th.dataset.key === tableSort.key ? (tableSort.dir === 1 ? '↑' : '↓') : '↕';
+    });
+    const tbody = document.getElementById('tableBody');
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">No deals match your search.</div></td></tr>`;
+    } else {
+      tbody.innerHTML = rows.map(d => `
+        <tr>
+          <td class="mono">${escapeHtml(d.id)}</td>
+          <td class="tnum">${fmtDate(d.closed)}</td>
+          <td>${escapeHtml(d.region)}</td>
+          <td>${escapeHtml(d.city)}</td>
+          <td class="strong">${escapeHtml(d.rep)}</td>
+          <td>${escapeHtml(d.product)}</td>
+          <td><span class="stage-pill ${stagePillClass(d.stage)}">${escapeHtml(d.stage)}</span></td>
+          <td class="tnum strong">${fmtCurrency(d.netValue)}</td>
+          <td class="tnum">${d.discount.toFixed(1)}%</td>
+        </tr>`).join('');
+    }
+    document.getElementById('rowCount').textContent = `${rows.length} of ${DEALS.length} deals`;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Master render                                                     */
+  /* ---------------------------------------------------------------- */
+  function render() {
+    const filtered = getFiltered();
+    const summary = summarize(filtered);
+    const byRegion = groupBy(filtered, d => d.region);
+    const byProduct = groupBy(filtered, d => d.product);
+    const byRep = groupBy(filtered, d => d.rep);
+    const monthly = monthlySeries(filtered);
+    const m = METRICS[state.metric];
+
+    // toolbar active states
+    document.querySelectorAll('#metricSwitch button').forEach(b => b.classList.toggle('active', b.dataset.key === state.metric));
+    document.querySelectorAll('#regionChips .chip').forEach(c => {
+      const isAll = c.textContent.startsWith('All');
+      c.classList.toggle('active', isAll ? state.regions.size === REGIONS.length : state.regions.has(c.textContent));
+    });
+    document.querySelectorAll('#productChips .chip').forEach(c => {
+      const isAll = c.textContent.startsWith('All');
+      c.classList.toggle('active', isAll ? state.products.size === PRODUCTS.length : state.products.has(c.textContent));
+    });
+
+    renderKpis(summary);
+    renderSpotlight(byRep, state.metric);
+    document.getElementById('summaryText').innerHTML = buildNarrative(filtered, summary, byRegion, byProduct, byRep, monthly, state.metric);
+
+    document.getElementById('regionTitle').textContent = `${m.label} by region`;
+    document.getElementById('productTitle').textContent = `${m.label} by product`;
+    document.getElementById('repTitle').textContent = `Sales rep leaderboard — ${m.label.toLowerCase()}`;
+    renderBarList(document.getElementById('regionBars'), byRegion, state.metric, {});
+    renderBarList(document.getElementById('productBars'), byProduct, state.metric, {});
+    renderBarList(document.getElementById('repBars'), byRep, state.metric, { badges: true });
+    renderTrend(document.getElementById('trendChart'), monthly, state.metric);
+
+    renderTable();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Header meta                                                       */
+  /* ---------------------------------------------------------------- */
+  (function initMeta() {
+    const closedDates = DEALS.map(d => d.closed).sort();
+    const label = `Closed-won deals from ${fmtDate(closedDates[0])} to ${fmtDate(closedDates[closedDates.length - 1])}`;
+    document.getElementById('dateRangeLabel').textContent = label;
+    document.getElementById('metaLabel').textContent = `${DEALS.length} deals · ${REGIONS.length} regions · ${PRODUCTS.length} products · ${[...new Set(DEALS.map(d=>d.rep))].length} reps`;
+  })();
+
+  render();
+})();
+</script>
