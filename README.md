@@ -12,6 +12,27 @@ A single-file, self-contained HTML dashboard built from `saas_sales_deals.csv` t
 - **Monthly trend chart** and a full searchable/sortable deal-level table.
 - **Light/dark theme**, responsive layout.
 
+## Setup
+
+No build step, no dependencies, no server required.
+
+1. Clone the repo:
+   ```bash
+   git clone git@github.com:zemoon/Sales_performans_insight.git
+   cd Sales_performans_insight
+   ```
+2. Open `dashboard.html` directly in any modern browser (double-click it, or `open dashboard.html` / `start dashboard.html`).
+
+That's it — the dashboard is a single self-contained HTML file with the data already embedded, so there's nothing to install or run.
+
+### Optional: verifying the aggregation logic
+
+`aggregate.py` cross-checks the dashboard's numbers against the raw CSV. It only uses the Python standard library (Python 3.8+):
+
+```bash
+python3 aggregate.py
+```
+
 ## Privacy
 
 Everything is computed client-side in the browser from data embedded directly in the HTML file. There are no external API calls, no analytics, and no data leaves the page — it only ever reflects the uploaded spreadsheet.
